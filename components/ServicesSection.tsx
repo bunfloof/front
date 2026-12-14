@@ -130,14 +130,14 @@ const services: ServiceCardProps[] = [
   {
     title: "Minecraft Servers",
     description:
-      "Game servers managed via Pterodactyl Panel — instantly deployed.",
+      "Game servers managed via Pterodactyl Panel.",
     price: "$1",
     priceLabel: "month",
     features: [
       "Pterodactyl Panel Beta",
       "Switch between games",
       "Global locations",
-      "DDoS protection",
+      "Custom startup command",
       "Instant setup",
     ],
     imageSrc: "/minecraftgrass.png",
@@ -155,7 +155,7 @@ const services: ServiceCardProps[] = [
       "Pterodactyl Panel Beta",
       "Switch between games",
       "Global locations",
-      "DDoS protection",
+      "Jailed shell access",
       "Instant setup",
     ],
     imageSrc: "/discordbot.png",
@@ -166,7 +166,7 @@ const services: ServiceCardProps[] = [
   {
     title: "Website Hosting",
     description:
-      "Shared hosting supporting WordPress, PHP, Python, NodeJS, and more.",
+      "Shared hosting supporting PHP, Python, and NodeJS.",
     price: "$2",
     priceLabel: "month",
     features: [

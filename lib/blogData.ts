@@ -20,8 +20,8 @@ export const blogPosts: BlogPost[] = [
     slug: "foxomy-will-no-longer-have-a-discord-server",
     title: "Foxomy Will No Longer Have a Discord Server",
     excerpt:
-      "The source of all the drama thrived on Discord, and this will be the end of it. It has gotten to the point where it has done real-life harm to people for years. We have come to the decision that we will no longer have an official Discord server.",
-    date: "June 8, 2026",
+      "I hate Discord drama from little kids who think they're the shit. You ain't even a fart.",
+    date: "June 8, 2026", 
     author: "Cozmo",
     authorImage: "/imgs/portfolios/cozmo/nCBGCW68_400x400.jpg",
     readTime: "1 min read",
@@ -42,19 +42,19 @@ export const blogPosts: BlogPost[] = [
     emoji: "📷",
     featured: false,
   },
-  {
-    slug: "foxomy-is-home-hosted",
-    title: "Foxomy Is Home Hosted (Really)",
-    excerpt:
-      "Foxomy was not a thing yet. Server hosting was just a personal hobby of Bun. Bun has been providing private server hosting services to her furry friends from 2017-2019. This was an ancient relic of Bun's DIY rack in 2019 when she was still in high school.",
-    date: "December 18, 2025",
-    author: "Trish",
-    authorImage: "/imgs/portfolios/trish/fd3c42c4e4ded19a2e1433535c3babc1.jpeg",
-    readTime: "1 min read",
-    category: "Infrastructure",
-    emoji: "🌐",
-    featured: false,
-  },
+  // {
+  //   slug: "foxomy-is-home-hosted",
+  //   title: "Foxomy Is Home Hosted (Really)",
+  //   excerpt:
+  //     "Foxomy was not a thing yet. Server hosting was just a personal hobby of Bun. Bun has been providing private server hosting services to her furry friends from 2017-2019. This was an ancient relic of Bun's DIY rack in 2019 when she was still in high school.",
+  //   date: "December 18, 2025",
+  //   author: "Trish",
+  //   authorImage: "/imgs/portfolios/trish/fd3c42c4e4ded19a2e1433535c3babc1.jpeg",
+  //   readTime: "1 min read",
+  //   category: "Infrastructure",
+  //   emoji: "🌐",
+  //   featured: false,
+  // },
   {
     slug: "how-foxomy-uses-mxroute",
     title: "How Foxomy Uses MXRoute to Guarantee Email Delivery",

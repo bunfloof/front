@@ -69,6 +69,11 @@ Foxomy's minimum requirements for staff are that they:
 - Not say the N word in front of Bun the furry
 
 
+
+
+
+- we automatically reject certificate LARPers. comptia, cisco, or any cert are worth their weight in mc donalds coupons. equivalent of putting a high-school class on a job resume and is not going to look anywhere as good as a degree.
+
 `}
               </div>
             </div>

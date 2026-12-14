@@ -108,8 +108,8 @@ export default function FoxomyNoLongerHaveDiscordPost() {
             >
               <Gallery>
                 <Item
-                  original="/imgs/blogs/foxomy-will-no-longer-have-a-discord-server/Group1lowendtalk.png"
-                  thumbnail="/imgs/blogs/foxomy-will-no-longer-have-a-discord-server/Group1lowendtalk.png"
+                  original="/imgs/blogs/foxomy-will-no-longer-have-a-discord-server/nodiscordmods.png"
+                  thumbnail="/imgs/blogs/foxomy-will-no-longer-have-a-discord-server/nodiscordmods.png"
                   width="1343"
                   height="788"
                   alt="Lowendtalk comments"
@@ -130,7 +130,7 @@ export default function FoxomyNoLongerHaveDiscordPost() {
                       }}
                     >
                       <img
-                        src="/imgs/blogs/foxomy-will-no-longer-have-a-discord-server/Group1lowendtalk.png"
+                        src="/imgs/blogs/foxomy-will-no-longer-have-a-discord-server/nodiscordmods.png"
                         alt="Lowendtalk comments"
                         className="w-full h-auto"
                       />
@@ -149,8 +149,7 @@ export default function FoxomyNoLongerHaveDiscordPost() {
                   className="text-md italic leading-relaxed"
                   style={{ color: "var(--themed-heading)" }}
                 >
-                  "Mentally strong hosting providers do not engage in Discord
-                  drama."
+                  "Mentally strong providers do not engage in Discord drama."
                 </p>
                 <footer
                   className="mt-2 text-sm"
@@ -172,17 +171,18 @@ export default function FoxomyNoLongerHaveDiscordPost() {
               <p>
                 The source of all the drama thrived on our Discord server, and
                 we will put an end to it. For years, Discord was a venue for
-                harassment and misinformation. It has gotten to the point where
-                it has done real-life harm to our customers and staff for years.
-                For the safety of our customers, we have come to the decision
-                that we will no longer have an official Discord server.
+                harassment, impersonation, and misinformation. It has gotten to
+                the point where it has done real-life harm to our customers and
+                staff for years. For the safety of our customers, we have come
+                to the decision that we will no longer have an official Discord
+                server.
               </p>
 
               <p>
                 Your first impression of a hosting provider should not be based
                 on their Discord server at all. As much as you heard the common
-                saying that you shouldn't judge a book by its cover, you
-                also shouldn't judge a hosting provider by their Discord server. It's
+                saying that you shouldn't judge a book by its cover, you also
+                shouldn't judge a hosting provider by their Discord server. It's
                 bad enough that other hosts can easily delete any messages
                 criticizing them, but Foxomy leaves it all up, so who do you
                 think is being more honest and trustworthy?
@@ -248,6 +248,14 @@ export default function FoxomyNoLongerHaveDiscordPost() {
                 building a proprietary backup system. We hope you'll understand
                 why this is the more professional direction for the future of
                 Foxomy.
+              </p>
+              <p>
+                We know that there are several community-run Discord servers for
+                Foxomy, but please note that these servers are not official and
+                are not endorsed by Foxomy. We are not responsible for any
+                scams, impersonations, or other issues that may arise on these
+                community-run servers. Please be aware of this when joining any
+                community-run Discord servers.
               </p>
 
               <p>
@@ -447,7 +455,7 @@ export default function FoxomyNoLongerHaveDiscordPost() {
                     <div
                       ref={ref}
                       onClick={open}
-                      className="cursor-pointer rounded-sm overflow-hidden transition-colors my-4 w-[700px]"
+                      className="cursor-pointer rounded-sm overflow-hidden transition-colors my-4 max-w-[700px]"
                       style={{ borderColor: "var(--themed-border)" }}
                       onMouseEnter={(e) => {
                         e.currentTarget.style.borderColor =
@@ -639,10 +647,12 @@ export default function FoxomyNoLongerHaveDiscordPost() {
                 the STEL Hosting Discord server before they shut down. As of
                 April 1st, 2026, he's shifted his camp to the ForestRacks
                 (formerly SpringRacks) Discord server. He's been extremely vocal
-                about us committing crimes, accusing us of things like DDoSing
-                and hacking SpringRacks. He was a head mod of the
-                r/MinecraftServer Discord, so he had a strong reputation and
-                platform to spread misinformation.
+                about us committing crimes, accusing us of serious things like
+                pedophilia, DDoSing, and hacking SpringRacks. He was a head mod
+                of the r/MinecraftServer Discord, so he had a strong reputation
+                and platform to spread misinformation. He's also known to be
+                homophobic as he has expressed his distaste towards pronouns in
+                his Discord bio in the past.
               </p>
               <Gallery>
                 <div className="flex flex-col md:flex-row gap-4 my-4">

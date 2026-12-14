@@ -3,7 +3,7 @@
 // Tai Ngo's data - edit directly here!
 export const memberData = {
   id: "taingo",
-  name: "Tai Ngo",
+  name: "Tyler Moneroe",
   role: "Frontend Development Team Lead",
   handle: "@taingo",
   avatar: "/imgs/portfolios/taingo/taingo.png",

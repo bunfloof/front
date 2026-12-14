@@ -122,10 +122,10 @@ import {
 } from "./portfolios/GrayDay78Portfolio";
 
 // HR Team
-import {
-  KaylaPortfolio,
-  memberData as kaylaData,
-} from "./portfolios/KaylaPortfolio";
+// import {
+//   KaylaPortfolio,
+//   memberData as kaylaData,
+// } from "./portfolios/KaylaPortfolio";
 import {
   PapatonydeepPortfolio,
   memberData as papatonydeepData,
@@ -162,7 +162,7 @@ import {
   CuyoyaPortfolio,
   memberData as cuyoyaData,
 } from "./portfolios/CuyoyaPortfolio";
-import { ShyPortfolio, memberData as shyData } from "./portfolios/ShyPortfolio";
+//import { ShyPortfolio, memberData as shyData } from "./portfolios/ShyPortfolio";
 import {
   ThatKyrgyzPortfolio,
   memberData as thatkyrgyzData,
@@ -243,7 +243,7 @@ const portfolioComponents: Record<string, React.ComponentType> = {
   deku: DekuPortfolio,
   grayday78: GrayDay78Portfolio,
   // HR Team
-  kayla: KaylaPortfolio,
+  //kayla: KaylaPortfolio,
   papatonydeep: PapatonydeepPortfolio,
   // Local Team
   benjamincarter: BenjaminCarterPortfolio,
@@ -256,7 +256,7 @@ const portfolioComponents: Record<string, React.ComponentType> = {
   skyleracer: SkylerAcerPortfolio,
   // Partners Team
   cuyoya: CuyoyaPortfolio,
-  shy: ShyPortfolio,
+  //shy: ShyPortfolio,
   thatkyrgyz: ThatKyrgyzPortfolio,
   // PR Team
   allitari: AllitariPortfolio,
@@ -302,7 +302,7 @@ const portfolioBackgrounds: Record<string, string> = {
   deku: dekuData.portfolioBg,
   grayday78: grayday78Data.portfolioBg,
   // HR Team
-  kayla: kaylaData.portfolioBg,
+  //kayla: kaylaData.portfolioBg,
   papatonydeep: papatonydeepData.portfolioBg,
   // Local Team
   benjamincarter: benjamincarterData.portfolioBg,
@@ -315,7 +315,7 @@ const portfolioBackgrounds: Record<string, string> = {
   skyleracer: skyleracerData.portfolioBg,
   // Partners Team
   cuyoya: cuyoyaData.portfolioBg,
-  shy: shyData.portfolioBg,
+  //shy: shyData.portfolioBg,
   thatkyrgyz: thatkyrgyzData.portfolioBg,
   // PR Team
   allitari: allitariData.portfolioBg,
@@ -385,7 +385,8 @@ const departments: Department[] = [
   {
     id: "hr",
     name: "HR Team",
-    members: [kaylaData, papatonydeepData],
+    members: [papatonydeepData],
+    //members: [kaylaData, papatonydeepData],
   },
   {
     id: "local",
@@ -408,7 +409,7 @@ const departments: Department[] = [
   {
     id: "partners",
     name: "Partners Team",
-    members: [cuyoyaData, shyData, thatkyrgyzData],
+    members: [cuyoyaData, thatkyrgyzData],
   },
   {
     id: "pr",

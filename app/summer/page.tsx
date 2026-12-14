@@ -72,11 +72,17 @@ function tierOf(loc: Location): "budget" | "premium" {
 }
 
 // Build the promo location list (kept in the ALLOWED order: NJ, NY, Dallas)
-const summerLocations: Location[] = ALLOWED.map((a) =>
-  locations.find(
-    (loc) => loc.name.toLowerCase().includes(a.match) && tierOf(loc) === a.tier
-  )
-).filter((l): l is Location => Boolean(l));
+const summerLocations: Location[] = ALLOWED.map((a) => {
+  const loc = locations.find(
+    (l) => l.name.toLowerCase().includes(a.match) && tierOf(l) === a.tier
+  );
+  if (!loc) return undefined;
+  // Force Richardson out of stock on this page only (don't mutate shared data).
+  if (loc.name.toLowerCase().includes("richardson")) {
+    return { ...loc, outOfStock: true };
+  }
+  return loc;
+}).filter((l): l is Location => Boolean(l));
 
 // Append the promo code onto whatever cart URL gameData generates.
 function withPromo(url: string): string {

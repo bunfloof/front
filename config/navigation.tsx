@@ -36,7 +36,7 @@ export const menuItems: MenuItem[] = [
 
 export const loginOptions: LoginOption[] = [
   { name: "Billing Panel", href: "https://foxomy.com/billing" },
-  { name: "Pterodactyl Panel", href: "https://panel.foxomy.com/app" },
+  { name: "Cal Panel", href: "https://panel.foxomy.com/login" },
   { name: "Webhosting Panel", href: "https://us1.rapidcpanelserver.com:2083" },
   { name: "Tenantos Server Panel", href: "https://servercp.foxomy.com" },
 ];
@@ -88,6 +88,14 @@ export const footerSections: FooterSection[] = [
       {
         label: "Open Ticket",
         href: "https://foxomy.com/billing/submitticket.php",
+      },
+      {
+        label: "Status Page",
+        href: "https://status.foxomy.com",
+      },
+      {
+        label: "Reviews",
+        href: "https://bestminecrafthosts.net/foxomy",
       },
       {
         label: "IP Location Lookup",

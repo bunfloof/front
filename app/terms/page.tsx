@@ -67,7 +67,7 @@ function SectionHeading({ id, title }: { id: string; title: string }) {
       <span>{title}</span>
       <button
         onClick={copyLink}
-        className="opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded"
+        className="opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded cursor-pointer"
         style={{ backgroundColor: "transparent" }}
         onMouseEnter={(e) => {
           e.currentTarget.style.backgroundColor = "var(--themed-nav-hover)";
@@ -382,19 +382,38 @@ export default function TermsOfServicePage() {
               <section id="registering-account" className="scroll-mt-24">
                 <SectionHeading
                   id="registering-account"
-                  title="5. Registering an Account"
+                  title="5. Signing up for an Account"
                 />
                 <div
                   className="space-y-4 leading-relaxed transition-colors duration-300"
                   style={{ color: "var(--themed-text)" }}
                 >
                   <p>
-                    An account on the Foxomy service management system is a
-                    customer account created during the service registration
-                    process. This billing account will have the function of
-                    tracking service duration, paying invoices, renewing
-                    services, cancelling services, opening support requests, and
-                    using specific functions of each service.
+                    An account on Foxomy's billing panel is a customer
+                    account created during order placement. This billing account
+                    will have the function of tracking service duration, paying
+                    invoices, renewing services, cancelling services, opening
+                    support requests, and using specific functions of each
+                    service.
+                  </p>
+                  <p>
+                    Signing up for a new account while connected through a free
+                    VPN, proxy, or anonymizing network, or using a disposable or
+                    temporary email address, is highly discouraged as they're
+                    associated with fraud and abuse. These can raise your
+                    order's automated fraud score and may cause your order to be
+                    flagged for manual review.
+                  </p>
+                  <p>
+                    We respect your privacy and have authorized the ASNs and IP
+                    ranges of reputable paid VPN providers, such as Mullvad and
+                    NordVPN, so connecting through those should not negatively
+                    affect your order. Likewise, email masking and alias
+                    services offered by Proton Pass, DuckDuckGo Email
+                    Protection, and Mozilla Firefox Relay are authorized and
+                    treated as permanent addresses, so you are welcome to
+                    register with one of those if you prefer to keep your
+                    primary email private.
                   </p>
                 </div>
               </section>
@@ -410,14 +429,24 @@ export default function TermsOfServicePage() {
                   style={{ color: "var(--themed-text)" }}
                 >
                   <p>
-                    You must submit a cancellation request at
-                    https://foxomy.com/billing to cancel the service. You can
-                    cancel the service at any time for any reason. There are two
-                    cancellation types: &quot;Immediate&quot; or &quot;At the
-                    end of billing term.&quot; Please be sure to back up any of
-                    your data prior to the cancellation date since upon
-                    cancellation of the &quot;Immediate&quot; type, the data
-                    upon the server is permanently deleted.
+                    You must submit a cancellation request at{" "}
+                    <a
+                      href="https://foxomy.com/billing"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:underline"
+                      style={{ color: "var(--themed-accent)" }}
+                    >
+                      {" "}
+                      https://foxomy.com/billing
+                    </a>{" "}
+                    to cancel the service. You can cancel the service at any
+                    time for any reason. There are two cancellation types:
+                    &quot;Immediate&quot; or &quot;At the end of billing
+                    term.&quot; Please be sure to back up any of your data prior
+                    to the cancellation date since upon cancellation of the
+                    &quot;Immediate&quot; type, the data upon the server is
+                    permanently deleted.
                   </p>
                 </div>
               </section>

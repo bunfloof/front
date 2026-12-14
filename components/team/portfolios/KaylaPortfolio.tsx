@@ -4,7 +4,7 @@
 export const memberData = {
   id: "kayla",
   name: "Kayla",
-  role: "Head of Human Resources",
+  role: "DOES NOT WORK HERE WTF WHO PUT THIS",
   handle: "@kayla",
   avatar: "/imgs/portfolios/kayla/a47117f010c9a42ba6d7bc15e0cc7a27.png",
   portfolioBg: "bg-[#83E19C]",

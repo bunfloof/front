@@ -47,7 +47,7 @@ function SectionHeading({ id, title }: { id: string; title: string }) {
       <span>{title}</span>
       <button
         onClick={copyLink}
-        className="opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded"
+        className="opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded cursor-pointer"
         style={{ backgroundColor: "transparent" }}
         onMouseEnter={(e) => {
           e.currentTarget.style.backgroundColor = "var(--themed-nav-hover)";
@@ -202,6 +202,13 @@ export default function AcceptableUsePolicyPage() {
                       Mining cryptocurrencies or running similar
                       resource-intensive processes not related to the intended
                       service purpose.
+                    </li>
+                    <li>
+                      Hosting V2Ray, Xray, Hysteria/Hysteria2, Shadowsocks,
+                      ShadowsocksR (SSR), Trojan, Trojan-Go, Reality,
+                      VLESS/VMess, NaiveProxy, Brook, GOST, Tuic, sing-box,
+                      Clash, or Cloudflare/Argo (cloudflared) tunnels not
+                      related to the intended service purpose. (Please use <a href="https://lunes.host" target="_blank" rel="noopener noreferrer" className="hover:underline" style={{ color: "var(--themed-accent)" }}>Lunes Hosting</a> if you need to bypass GFW.)
                     </li>
                   </ul>
                 </div>
@@ -435,8 +442,8 @@ export default function AcceptableUsePolicyPage() {
                     🟡🟡🟡🟡🟡🟡READ THIS IMPORTANT🟡🟡🟡🟡🟡🟡🟡
                   </h3>
                   <p>
-                    Reports must be legally actionable submissions. They must not
-                    lack the minimum elements required under U.S. law for a
+                    Reports must be legally actionable submissions. They must
+                    not lack the minimum elements required under U.S. law for a
                     service provider to take enforcement action without exposing
                     themselves to criminal and civil liability. However, most
                     importantly, we can not expose our staff to material that
@@ -458,12 +465,11 @@ export default function AcceptableUsePolicyPage() {
                     <strong>2. Service providers are not investigators.</strong>
                   </p>
                   <p>
-                    We do not crawl customer data, hash files, &quot;grep
-                    media,&quot; or inspect content unless compelled by law
-                    enforcement or NCMEC. Doing so without authority is not
-                    &quot;being proactive&quot; it is a privacy violation and,
-                    in some cases, a felony. There is a very specific,
-                    well-known reporting path for reporting illegal materials.
+                    We do not crawl customer data, hash files, grep media, or
+                    inspect content unless compelled by law enforcement or
+                    NCMEC. Doing so without authority is a privacy violation.
+                    There is a specific, well-known reporting path for reporting
+                    illegal materials.
                   </p>
                   <p>In the United States, that path is:</p>
                   <ul className="list-disc list-inside space-y-2 ml-4">

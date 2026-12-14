@@ -5,10 +5,10 @@ import styles from "./CozmoPortfolio.module.css";
 
 export const memberData = {
   id: "cozmo",
-  name: "Cozmo",
+  name: "Tai Ngo",
   role: "Owner / Chief Executive Officer",
   handle: "@CozmoFPS",
-  avatar: "/imgs/portfolios/cozmo/20594b994afb294be1b8268c5bc3a2f1.png",
+  avatar: "/imgs/portfolios/cozmo/tai.webp",
   portfolioBg: "bg-black",
 };
 

@@ -349,20 +349,32 @@ export default function StrategicRelationsGuidelinesPost() {
               >
                 For Guests
               </h2>
-              <p>
+              <p className="line-through">
                 This is not applicable to you. Feel free to advertise and offer
                 your services in our{" "}
-                <a
+                {/* <a
                   href="https://discord.com/invite/uQkn7vVqj6"
                   className="hover:underline"
                   style={{ color: "var(--themed-accent)" }}
-                >
-                  Discord server
-                </a>
-                , but please don't be mean to our furry friends.
+                > */}
+                Discord server
+                {/* </a> */}, but please don't be mean to our furry friends.
               </p>
               {/* Discord join link ui */}
-              <div
+
+              <p>
+                As of June 8, 2026, Foxomy no longer has a Discord server. Read
+                more about it at{" "}
+                <Link
+                  href="/blog/foxomy-will-no-longer-have-a-discord-server"
+                  className="hover:underline"
+                  style={{ color: "var(--themed-accent)" }}
+                >
+                  Foxomy Will No Longer Have a Discord Server
+                </Link>
+                .
+              </p>
+              {/* <div
                 className="rounded-lg p-4 max-w-md my-6"
                 style={{ backgroundColor: "#2b2d31" }}
               >
@@ -435,7 +447,7 @@ export default function StrategicRelationsGuidelinesPost() {
                 sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin 
                 allow-scripts"
                 className="rounded-md my-4"
-              />
+              /> */}
               <h2
                 className="text-2xl font-bold mt-12 mb-6 pb-3 border-b transition-colors duration-300"
                 style={{
