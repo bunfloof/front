@@ -10,6 +10,9 @@ interface MainNavbarProps {
   isDark?: boolean;
 }
 
+// Colors are the homepage greys (#15171a bar, #2a2d32 menus and Login button,
+// white text). The bar is clear at the top of a page and a solid grey once
+// the page is scrolled: nothing shows through it and nothing is blurred.
 export const MainNavbar = ({ isDark = true }: MainNavbarProps) => {
   const [menuState, setMenuState] = React.useState(false);
   const [loginDropdown, setLoginDropdown] = React.useState(false);
@@ -83,8 +86,8 @@ export const MainNavbar = ({ isDark = true }: MainNavbarProps) => {
             isAtTop
               ? "bg-transparent border-transparent"
               : isDark
-              ? "backdrop-blur-2xl bg-[#030F16]/80 border-[#1A77AD]/30"
-              : "backdrop-blur-2xl bg-white/80 border-gray-200"
+              ? "bg-[#15171a] border-white/10"
+              : "bg-white border-gray-200"
           }`}
         >
           <div className="max-w-[90rem] mx-auto w-full flex flex-col relative px-4 py-4 transition duration-200">
@@ -121,7 +124,7 @@ export const MainNavbar = ({ isDark = true }: MainNavbarProps) => {
                           }
                           className={`flex items-center justify-center text-sm px-4 py-2 h-8 rounded-md transition duration-200 gap-1 cursor-pointer ${
                             isDark
-                              ? "hover:bg-[#1A77AD]/20 text-[#BDE0F5]/70 hover:text-white"
+                              ? "hover:bg-white/10 text-white"
                               : "hover:bg-gray-100 text-gray-600 hover:text-gray-900"
                           }`}
                         >
@@ -149,10 +152,10 @@ export const MainNavbar = ({ isDark = true }: MainNavbarProps) => {
                               animate={{ opacity: 1, y: 0, scale: 1 }}
                               exit={{ opacity: 0, y: -8, scale: 0.95 }}
                               transition={{ duration: 0.15, ease: "easeOut" }}
-                              className={`absolute left-0 mt-2 w-48 rounded-lg border backdrop-blur-2xl shadow-xl overflow-hidden z-50 ${
+                              className={`absolute left-0 mt-2 w-48 rounded-lg border shadow-xl overflow-hidden z-50 ${
                                 isDark
-                                  ? "border-[#1A77AD]/30 bg-[#030F16]/95 shadow-black/20"
-                                  : "border-gray-200 bg-white/95 shadow-gray-200/50"
+                                  ? "border-white/10 bg-[#2a2d32] shadow-black/20"
+                                  : "border-gray-200 bg-white shadow-gray-200/50"
                               }`}
                             >
                               {item.children.map((child, childIndex) => (
@@ -161,7 +164,7 @@ export const MainNavbar = ({ isDark = true }: MainNavbarProps) => {
                                   href={child.href}
                                   className={`block px-4 py-2.5 text-sm transition-colors duration-150 ${
                                     isDark
-                                      ? "text-[#BDE0F5]/80 hover:text-white hover:bg-[#1A77AD]/20"
+                                      ? "text-white hover:bg-white/10"
                                       : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
                                   }`}
                                   onClick={() => setResourcesDropdown(false)}
@@ -179,7 +182,7 @@ export const MainNavbar = ({ isDark = true }: MainNavbarProps) => {
                         href={item.href!}
                         className={`flex items-center justify-center text-sm px-4 py-2 h-8 rounded-md transition duration-200 ${
                           isDark
-                            ? "hover:bg-[#1A77AD]/20 text-[#BDE0F5]/70 hover:text-white"
+                            ? "hover:bg-white/10 text-white"
                             : "hover:bg-gray-100 text-gray-600 hover:text-gray-900"
                         }`}
                       >
@@ -199,7 +202,7 @@ export const MainNavbar = ({ isDark = true }: MainNavbarProps) => {
                           ? "bg-transparent hover:bg-white/10 border-white/20 text-white"
                           : "bg-transparent hover:bg-black/5 border-gray-900/20 text-gray-900"
                         : isDark
-                        ? "bg-[#071F2C] hover:bg-[#0D3A54] border-[#1A77AD]/40 text-[#BDE0F5]"
+                        ? "bg-[#2a2d32] hover:bg-[#34373c] border-white/15 text-white"
                         : "bg-gray-100 hover:bg-gray-200 border-gray-300 text-gray-700"
                     }`}
                   >
@@ -227,10 +230,10 @@ export const MainNavbar = ({ isDark = true }: MainNavbarProps) => {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: -8, scale: 0.95 }}
                         transition={{ duration: 0.15, ease: "easeOut" }}
-                        className={`absolute right-0 mt-2 w-48 rounded-lg border backdrop-blur-2xl shadow-xl overflow-hidden z-50 ${
+                        className={`absolute right-0 mt-2 w-48 rounded-lg border shadow-xl overflow-hidden z-50 ${
                           isDark
-                            ? "border-[#1A77AD]/30 bg-[#030F16]/95 shadow-black/20"
-                            : "border-gray-200 bg-white/95 shadow-gray-200/50"
+                            ? "border-white/10 bg-[#2a2d32] shadow-black/20"
+                            : "border-gray-200 bg-white shadow-gray-200/50"
                         }`}
                       >
                         {loginOptions.map((option, index) => (
@@ -241,7 +244,7 @@ export const MainNavbar = ({ isDark = true }: MainNavbarProps) => {
                             rel="noopener noreferrer"
                             className={`block px-4 py-2.5 text-sm transition-colors duration-150 ${
                               isDark
-                                ? "text-[#BDE0F5]/80 hover:text-white hover:bg-[#1A77AD]/20"
+                                ? "text-white hover:bg-white/10"
                                 : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
                             }`}
                             onClick={() => setLoginDropdown(false)}
@@ -266,8 +269,8 @@ export const MainNavbar = ({ isDark = true }: MainNavbarProps) => {
             isAtTop
               ? "bg-transparent border-transparent"
               : isDark
-              ? "backdrop-blur-2xl bg-[#030F16]/80 border-[#1A77AD]/30"
-              : "backdrop-blur-2xl bg-white/80 border-gray-200"
+              ? "bg-[#15171a] border-white/10"
+              : "bg-white border-gray-200"
           }`}
         >
           <div className="w-full flex flex-row relative justify-between px-4 py-2 mx-auto transition duration-200 items-center">
@@ -341,10 +344,10 @@ export const MainNavbar = ({ isDark = true }: MainNavbarProps) => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.95 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className={`absolute top-full left-4 right-4 mt-2 p-6 rounded-xl border backdrop-blur-2xl max-h-[calc(100vh-80px)] overflow-y-auto ${
+              className={`absolute top-full left-4 right-4 mt-2 p-6 rounded-xl border max-h-[calc(100vh-80px)] overflow-y-auto ${
                 isDark
-                  ? "border-[#1A77AD]/30 bg-[#030F16]/90"
-                  : "border-gray-200 bg-white/90"
+                  ? "border-white/10 bg-[#2a2d32]"
+                  : "border-gray-200 bg-white"
               }`}
             >
               <motion.ul
@@ -375,7 +378,7 @@ export const MainNavbar = ({ isDark = true }: MainNavbarProps) => {
                           }
                           className={`flex items-center justify-between w-full text-sm px-4 py-2 rounded-md transition duration-200 cursor-pointer ${
                             isDark
-                              ? "hover:bg-[#1A77AD]/20 text-[#BDE0F5]/70 hover:text-white"
+                              ? "hover:bg-white/10 text-white"
                               : "hover:bg-gray-100 text-gray-600 hover:text-gray-900"
                           }`}
                         >
@@ -411,7 +414,7 @@ export const MainNavbar = ({ isDark = true }: MainNavbarProps) => {
                                   href={child.href}
                                   className={`block text-sm pl-8 pr-4 py-2 transition duration-200 ${
                                     isDark
-                                      ? "text-[#BDE0F5]/70 hover:text-white"
+                                      ? "text-white"
                                       : "text-gray-600 hover:text-gray-900"
                                   }`}
                                   onClick={() => setMenuState(false)}
@@ -428,7 +431,7 @@ export const MainNavbar = ({ isDark = true }: MainNavbarProps) => {
                         href={item.href!}
                         className={`block text-sm px-4 py-2 rounded-md transition duration-200 ${
                           isDark
-                            ? "hover:bg-[#1A77AD]/20 text-[#BDE0F5]/70 hover:text-white"
+                            ? "hover:bg-white/10 text-white"
                             : "hover:bg-gray-100 text-gray-600 hover:text-gray-900"
                         }`}
                         onClick={() => setMenuState(false)}
@@ -441,7 +444,7 @@ export const MainNavbar = ({ isDark = true }: MainNavbarProps) => {
               </motion.ul>
               <motion.div
                 className={`mt-4 pt-4 border-t ${
-                  isDark ? "border-[#1A77AD]/20" : "border-gray-200"
+                  isDark ? "border-white/10" : "border-gray-200"
                 }`}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -449,7 +452,7 @@ export const MainNavbar = ({ isDark = true }: MainNavbarProps) => {
               >
                 <p
                   className={`text-xs uppercase tracking-wider px-4 mb-2 ${
-                    isDark ? "text-[#BDE0F5]/50" : "text-gray-400"
+                    isDark ? "text-[#8d939b]" : "text-gray-400"
                   }`}
                 >
                   Login
@@ -462,7 +465,7 @@ export const MainNavbar = ({ isDark = true }: MainNavbarProps) => {
                     rel="noopener noreferrer"
                     className={`block text-sm px-4 py-2 transition duration-200 ${
                       isDark
-                        ? "text-[#BDE0F5]/70 hover:text-white"
+                        ? "text-white"
                         : "text-gray-600 hover:text-gray-900"
                     }`}
                     onClick={() => setMenuState(false)}

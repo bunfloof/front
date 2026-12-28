@@ -129,6 +129,30 @@
   --color-oceangray-surface: var(--oceangray-surface);
   --color-oceangray-indicator: var(--oceangray-indicator);
   --color-oceangray-track: var(--oceangray-track);
+  /* Homepage v4 (values live in the .home / .home-light blocks below) */
+  --font-display: var(--font-mulish), "Helvetica Neue", Helvetica, Arial,
+    sans-serif;
+  --font-verdana: Verdana, Geneva, "DejaVu Sans", sans-serif;
+  --color-home-page: #1c1e22;
+  --color-home-deep: #15171a;
+  --color-home-teal: #00c4aa;
+  --color-home-teal-hover: #00d4b8;
+  --color-home-on-teal: #030f16;
+  --color-home-ink: var(--home-ink);
+  --color-home-text: var(--home-text);
+  --color-home-muted: var(--home-muted);
+  --color-home-line: var(--home-line);
+  --color-home-link: var(--home-link);
+  --color-home-box: var(--home-box);
+  --color-home-box-head: var(--home-box-head);
+  --color-home-zebra: var(--home-zebra);
+  --color-home-slot: var(--home-slot);
+  --color-home-slot-ink: var(--home-slot-ink);
+  --color-home-map-sea: var(--home-map-sea);
+  --color-home-map-land: var(--home-map-land);
+  --color-home-map-tag: var(--home-map-tag);
+  --color-home-map-tag-ink: var(--home-map-tag-ink);
+  --shadow-home: var(--home-shadow);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -579,6 +603,472 @@
 .light .themed-selection ::-moz-selection {
   background: rgba(180, 213, 255, 1);
   color: #1f2937;
+}
+
+/* ===========================================
+   Homepage v4 palette
+   One fixed look: dark values by default, and .home-light swaps them
+   inside the light sections. Nothing here reads the .dark/.light theme
+   classes or the visitor's system theme.
+   =========================================== */
+.home {
+  --home-ink: #ffffff;
+  --home-text: #c5cad1;
+  --home-muted: #8d939b;
+  --home-line: rgba(255, 255, 255, 0.1);
+  --home-link: #7ac2eb;
+  --home-box: #2a2d32;
+  --home-box-head: #34373c;
+  --home-zebra: rgba(255, 255, 255, 0.03);
+  --home-slot: #2a2d32;
+  --home-slot-line: rgba(255, 255, 255, 0.07);
+  --home-slot-ink: #a9afb7;
+  --home-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 8px 22px rgba(0, 0, 0, 0.32);
+  --home-drop: 0 8px 14px rgba(0, 0, 0, 0.4);
+  /* Locations map: sea, land, and the name tags on the pins */
+  --home-map-sea: #15171a;
+  --home-map-land: #2a2d32;
+  --home-map-tag: #3d4148;
+  --home-map-tag-ink: #fff;
+}
+
+.home-light {
+  --home-ink: #15171a;
+  --home-text: #3a3f46;
+  --home-muted: #676e78;
+  --home-line: #dadde2;
+  --home-link: #0369a1;
+  --home-box: #ffffff;
+  --home-box-head: #eef0f3;
+  --home-zebra: #f6f7f9;
+  --home-slot: #e6e9ed;
+  --home-slot-line: rgba(21, 23, 26, 0.08);
+  --home-slot-ink: #4a5058;
+  --home-shadow: 0 1px 2px rgba(21, 23, 26, 0.1),
+    0 8px 22px rgba(21, 23, 26, 0.1);
+  --home-drop: 0 6px 12px rgba(21, 23, 26, 0.16);
+  --home-map-sea: #fff;
+  --home-map-land: #e3e6ea;
+  --home-map-tag: #15171a;
+  --home-map-tag-ink: #fff;
+  color: var(--home-text);
+}
+
+.home :focus-visible {
+  outline: 2px solid #00c4aa;
+  outline-offset: 2px;
+}
+
+/* Overscroll shows the body: match the homepage's top band and footer */
+body:has(> .home) {
+  background-color: #15171a;
+}
+
+/* Hatching for artwork that has not been drawn yet */
+.home-slot-hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--home-slot-line) 0 1px,
+    transparent 1px 10px
+  );
+}
+
+/* ===========================================
+   Homepage v5: hand-cut shapes
+   Close to rectangular, never exactly. These polygons are stand-ins made
+   in code until the artist supplies drawn edges and frames. Each shape is
+   one class, so a polygon can be swapped for an SVG mask here
+   (mask-image plus mask-size: 100% 100%) without touching the layout.
+   No two neighbours share a polygon.
+   =========================================== */
+
+/* clip-path cuts a box-shadow off, so the shadow is a filter on a wrapper.
+   Put it on a wrapper that holds only clipped shapes, never bare text. */
+.home-drop {
+  filter: drop-shadow(var(--home-drop));
+}
+
+/* An outer focus ring would be cut off too: clipped controls draw it inside. */
+.home :is(.home-cut-button, .home-cut-control):focus-visible {
+  outline-color: currentColor;
+  outline-offset: -4px;
+}
+
+/* A service tile is one big link, and its cuts run up to 6px in: the ring
+   sits inside them, drawn over the picture (an outline would go under it). */
+.home .home-tile-link:focus-visible {
+  outline: none;
+}
+.home .home-tile-link:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 2px solid #00c4aa;
+  pointer-events: none;
+}
+
+/* home-edge-*: uneven edge where two sections of different color meet.
+   home-cut-*: pictures, tiles, boxes, tables, buttons and tags. */
+.home-edge-hero {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 3px),
+    89.2% calc(100% - 8px),
+    83.2% calc(100% - 5px),
+    75.6% calc(100% - 7px),
+    65.3% calc(100% - 1px),
+    61.0% calc(100% - 9px),
+    53.6% calc(100% - 8px),
+    49.6% calc(100% - 5px),
+    39.8% calc(100% - 3px),
+    28.2% calc(100% - 10px),
+    24.0% calc(100% - 1px),
+    15.7% calc(100% - 10px),
+    8.6% calc(100% - 3px),
+    1.2% calc(100% - 1px),
+    0.0% calc(100% - 5px)
+  );
+}
+.home-edge-locations {
+  clip-path: polygon(
+    0 12px,
+    5.1% 8px,
+    13.0% 14px,
+    20.0% 7px,
+    28.6% 6px,
+    39.9% 13px,
+    49.7% 1px,
+    61.6% 8px,
+    70.4% 8px,
+    78.5% 14px,
+    84.7% 2px,
+    96.7% 4px,
+    100.0% 7px,
+    100% 100%,
+    0 100%
+  );
+}
+.home-edge-panel {
+  clip-path: polygon(
+    0 3px,
+    11.6% 3px,
+    21.5% 12px,
+    31.5% 5px,
+    38.3% 11px,
+    50.0% 10px,
+    58.4% 6px,
+    65.6% 11px,
+    73.0% 8px,
+    82.1% 9px,
+    86.4% 4px,
+    96.1% 8px,
+    100.0% 1px,
+    100% 100%,
+    0 100%
+  );
+}
+.home-edge-hardware {
+  clip-path: polygon(
+    0 13px,
+    8.5% 7px,
+    16.7% 11px,
+    28.6% 6px,
+    34.4% 6px,
+    39.0% 10px,
+    50.9% 3px,
+    61.0% 3px,
+    72.4% 8px,
+    79.5% 1px,
+    84.7% 13px,
+    90.2% 9px,
+    98.7% 7px,
+    100.0% 2px,
+    100% 100%,
+    0 100%
+  );
+}
+.home-edge-support {
+  clip-path: polygon(
+    0 2px,
+    8.7% 1px,
+    16.8% 14px,
+    23.2% 14px,
+    32.2% 13px,
+    36.4% 11px,
+    44.5% 9px,
+    51.6% 14px,
+    60.8% 11px,
+    70.3% 8px,
+    80.8% 9px,
+    89.3% 2px,
+    97.7% 3px,
+    100.0% 6px,
+    100% 100%,
+    0 100%
+  );
+}
+.home-edge-faq {
+  clip-path: polygon(
+    0 8px,
+    5.6% 9px,
+    17.2% 1px,
+    24.8% 5px,
+    31.1% 13px,
+    42.9% 12px,
+    50.2% 13px,
+    55.0% 7px,
+    62.8% 2px,
+    71.2% 6px,
+    78.2% 2px,
+    87.5% 2px,
+    91.8% 13px,
+    98.3% 9px,
+    100.0% 11px,
+    100% 100%,
+    0 100%
+  );
+}
+.home-edge-guarantee {
+  clip-path: polygon(
+    0 4px,
+    11.5% 14px,
+    15.6% 12px,
+    25.4% 10px,
+    29.4% 12px,
+    36.5% 12px,
+    44.8% 11px,
+    54.6% 5px,
+    63.9% 14px,
+    75.1% 13px,
+    79.9% 9px,
+    90.7% 5px,
+    95.0% 11px,
+    100.0% 14px,
+    100% 100%,
+    0 100%
+  );
+}
+.home-edge-footer {
+  clip-path: polygon(
+    0 5px,
+    8.6% 4px,
+    19.1% 7px,
+    25.7% 13px,
+    36.1% 13px,
+    45.4% 3px,
+    52.5% 4px,
+    62.9% 1px,
+    73.2% 3px,
+    79.7% 9px,
+    89.1% 8px,
+    97.5% 9px,
+    100.0% 2px,
+    100% 100%,
+    0 100%
+  );
+}
+.home-cut-tile-1 {
+  clip-path: polygon(
+    4px 6px,
+    64% 6px,
+    70% 4px,
+    81% 1px,
+    calc(100% - 2px) 6px,
+    calc(100% - 0px) 33%,
+    calc(100% - 2px) 78%,
+    calc(100% - 6px) calc(100% - 3px),
+    81% calc(100% - 1px),
+    70% calc(100% - 2px),
+    64% calc(100% - 6px),
+    2px calc(100% - 2px),
+    4px 78%,
+    5px 33%
+  );
+}
+.home-cut-tile-2 {
+  clip-path: polygon(
+    5px 5px,
+    25% 3px,
+    60% 3px,
+    64% 1px,
+    calc(100% - 0px) 2px,
+    calc(100% - 4px) 30%,
+    calc(100% - 0px) 49%,
+    calc(100% - 5px) calc(100% - 1px),
+    64% calc(100% - 1px),
+    60% calc(100% - 0px),
+    25% calc(100% - 6px),
+    5px calc(100% - 6px),
+    4px 49%,
+    0px 30%
+  );
+}
+.home-cut-tile-3 {
+  clip-path: polygon(
+    0px 4px,
+    14% 2px,
+    23% 6px,
+    85% 1px,
+    calc(100% - 6px) 2px,
+    calc(100% - 4px) 28%,
+    calc(100% - 6px) 85%,
+    calc(100% - 4px) calc(100% - 6px),
+    85% calc(100% - 4px),
+    23% calc(100% - 0px),
+    14% calc(100% - 6px),
+    4px calc(100% - 2px),
+    1px 85%,
+    5px 28%
+  );
+}
+.home-cut-tile-4 {
+  clip-path: polygon(
+    2px 3px,
+    80% 0px,
+    82% 1px,
+    84% 3px,
+    calc(100% - 1px) 3px,
+    calc(100% - 0px) 21%,
+    calc(100% - 0px) 56%,
+    calc(100% - 4px) calc(100% - 2px),
+    84% calc(100% - 3px),
+    82% calc(100% - 5px),
+    80% calc(100% - 2px),
+    0px calc(100% - 5px),
+    4px 56%,
+    4px 21%
+  );
+}
+.home-cut-table {
+  clip-path: polygon(
+    3px 3px,
+    42% 5px,
+    57% 0px,
+    80% 0px,
+    calc(100% - 1px) 4px,
+    calc(100% - 5px) 31%,
+    calc(100% - 0px) 75%,
+    calc(100% - 5px) calc(100% - 3px),
+    80% calc(100% - 5px),
+    57% calc(100% - 5px),
+    42% calc(100% - 0px),
+    5px calc(100% - 2px),
+    0px 75%,
+    2px 31%
+  );
+}
+.home-cut-photo {
+  clip-path: polygon(
+    3px 0px,
+    39% 3px,
+    45% 0px,
+    46% 0px,
+    calc(100% - 2px) 8px,
+    calc(100% - 4px) 39%,
+    calc(100% - 4px) 51%,
+    calc(100% - 8px) calc(100% - 8px),
+    46% calc(100% - 5px),
+    45% calc(100% - 2px),
+    39% calc(100% - 4px),
+    3px calc(100% - 8px),
+    0px 51%,
+    3px 39%
+  );
+}
+.home-cut-mascot {
+  clip-path: polygon(
+    1px 6px,
+    22% 1px,
+    54% 7px,
+    66% 6px,
+    calc(100% - 0px) 5px,
+    calc(100% - 1px) 36%,
+    calc(100% - 4px) 81%,
+    calc(100% - 6px) calc(100% - 1px),
+    66% calc(100% - 1px),
+    54% calc(100% - 0px),
+    22% calc(100% - 0px),
+    3px calc(100% - 1px),
+    1px 81%,
+    5px 36%
+  );
+}
+.home-cut-news {
+  clip-path: polygon(
+    3px 0px,
+    14% 2px,
+    47% 5px,
+    79% 2px,
+    calc(100% - 0px) 5px,
+    calc(100% - 0px) 35%,
+    calc(100% - 3px) 82%,
+    calc(100% - 3px) calc(100% - 2px),
+    79% calc(100% - 5px),
+    47% calc(100% - 1px),
+    14% calc(100% - 3px),
+    0px calc(100% - 5px),
+    0px 82%,
+    3px 35%
+  );
+}
+.home-cut-partner {
+  clip-path: polygon(
+    4px 3px,
+    25% 2px,
+    30% 4px,
+    41% 3px,
+    calc(100% - 4px) 3px,
+    calc(100% - 5px) 55%,
+    calc(100% - 2px) 79%,
+    calc(100% - 0px) calc(100% - 0px),
+    41% calc(100% - 4px),
+    30% calc(100% - 1px),
+    25% calc(100% - 3px),
+    3px calc(100% - 0px),
+    4px 79%,
+    0px 55%
+  );
+}
+.home-cut-button {
+  clip-path: polygon(
+    2px 1px,
+    18% 2px,
+    28% 0px,
+    calc(100% - 1px) 2px,
+    calc(100% - 1px) 36%,
+    calc(100% - 2px) calc(100% - 2px),
+    28% calc(100% - 1px),
+    18% calc(100% - 0px),
+    2px calc(100% - 0px),
+    0px 36%
+  );
+}
+.home-cut-tag {
+  clip-path: polygon(
+    2px 0px,
+    13% 0px,
+    21% 0px,
+    calc(100% - 2px) 0px,
+    calc(100% - 2px) 42%,
+    calc(100% - 1px) calc(100% - 0px),
+    21% calc(100% - 1px),
+    13% calc(100% - 1px),
+    1px calc(100% - 2px),
+    0px 42%
+  );
+}
+.home-cut-control {
+  clip-path: polygon(
+    2px 0px,
+    55% 1px,
+    calc(100% - 2px) 2px,
+    calc(100% - 0px) 59%,
+    calc(100% - 1px) calc(100% - 1px),
+    55% calc(100% - 1px),
+    2px calc(100% - 1px),
+    1px 59%
+  );
 }
 
 /* Hide global footer on blog pages (they have their own themed footer) */

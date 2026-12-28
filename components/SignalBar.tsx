@@ -31,6 +31,8 @@ export function SignalBar({
   // Bar heights: 3, 4, 5, 6, 7 pixels
   const barHeights = [3, 4, 5, 6, 7];
 
+  // Laid out with flexbox only, no positioned boxes: the locations map draws
+  // this inside its SVG, where Safari misplaces anything that is positioned.
   return (
     <div className="flex items-end justify-center">
       {barHeights.map((height, barNum) => {
@@ -48,7 +50,7 @@ export function SignalBar({
         return (
           <div
             key={barNum}
-            className="relative"
+            className="flex"
             style={{
               width: `${pixelSize * 2}px`,
               height: `${height * pixelSize}px`,
@@ -57,9 +59,7 @@ export function SignalBar({
             {/* Main color column (left side, from row 2 to top) */}
             <div
               style={{
-                position: "absolute",
-                left: 0,
-                bottom: `${pixelSize}px`,
+                alignSelf: "flex-start",
                 width: `${pixelSize}px`,
                 height: `${(height - 1) * pixelSize}px`,
                 backgroundColor: fgColor,
@@ -69,9 +69,7 @@ export function SignalBar({
             {/* Backdrop column (right side, from bottom to second-to-last row) */}
             <div
               style={{
-                position: "absolute",
-                right: 0,
-                bottom: 0,
+                alignSelf: "flex-end",
                 width: `${pixelSize}px`,
                 height: `${(height - 1) * pixelSize}px`,
                 backgroundColor: bgColor,

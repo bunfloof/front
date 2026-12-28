@@ -28,12 +28,16 @@ const buttonVariants = cva(
         grass:
           "text-white bg-gradient-to-b from-[#2e8e40] to-[#1c8033] hover:from-[#1c8033] hover:to-[#1a7f31] rounded-[4px] border border-[#49ff6b86] shadow-[inset_0_0.5px_0_0.5px_rgba(255,255,255,0.25),inset_0_-1px_0_0_rgba(0,0,0,0.15),0_1px_2px_0_rgba(0,0,0,0.15)] active:shadow-[inset_0_0.5px_0_0.5px_rgba(255,255,255,0.25),inset_0_-1px_0_0_rgba(0,0,0,0.15)]",
         minecraft: "minecraft-button rounded-none !transition-none",
+        // Homepage: flat, with a hand-cut edge instead of a border
+        teal: "home-cut-button bg-home-teal font-display font-semibold text-home-on-teal hover:bg-home-teal-hover focus-visible:ring-0",
+        ink: "home-cut-button bg-home-deep font-display font-semibold text-white hover:bg-[#2A2D32] focus-visible:ring-0",
       },
       size: {
         default: "h-9 px-4 py-2 has-[>svg]:px-3",
         sm: "h-8 gap-1.5 px-3 has-[>svg]:px-2.5",
         lg: "h-10 px-6 has-[>svg]:px-4",
         xl: "h-12 px-8 has-[>svg]:px-5",
+        compact: "py-[9px] pr-[19px] pl-[17px] text-[14px]/[18px]",
         icon: "size-9",
         "icon-sm": "size-8",
         "icon-lg": "size-10",

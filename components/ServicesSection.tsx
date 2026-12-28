@@ -1,252 +1,112 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { SectionTitle } from "@/components/ui/section-title";
 
-interface ServiceCardProps {
+interface Service {
   title: string;
-  description: string;
+  /** Text on the teal tag over the picture. */
   price: string;
-  priceLabel: string;
-  features: string[];
-  imageSrc: string;
-  imageAlt: string;
+  /** Picture over the title; "size" is its height inside the picture area. */
+  art: { src: string; width: number; height: number; size: string };
   linkText: string;
-  href?: string;
-  featured?: boolean;
+  href: string;
 }
 
-function ServiceCard({
-  title,
-  description,
-  price,
-  priceLabel,
-  features,
-  imageSrc,
-  imageAlt,
-  linkText,
-  href = "#",
-  featured = false,
-}: ServiceCardProps) {
-  return (
-    <div
-      className={`relative h-full flex flex-col rounded-sm transition-colors ${
-        featured
-          ? "bg-[#071F2C] border-2 border-[#00c4aa] shadow-[0_0_30px_rgba(0,196,170,0.15)]"
-          : "bg-[#071F2C] border border-[#1A77AD]/30 hover:border-[#33A1E0]/50 overflow-hidden"
-      }`}
-    >
-      {/* Featured badge - centered on top border */}
-      {featured && (
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
-          <span className="bg-[#00c4aa] text-[#030F16] text-xs font-bold uppercase tracking-wider px-4 py-1.5">
-            Featured
-          </span>
-        </div>
-      )}
-
-      {/* Image header with gradient */}
-      <div
-        className="relative h-48 flex items-center justify-center p-6"
-        style={{
-          backgroundImage: featured
-            ? "linear-gradient(135deg, #0D3A54 0%, #071F2C 50%, rgba(0,196,170,0.1) 100%)"
-            : "linear-gradient(135deg, #0D3A54 0%, #071F2C 100%)",
-        }}
-      >
-        <Image
-          src={imageSrc}
-          alt={imageAlt}
-          width={100}
-          height={100}
-          className="object-contain"
-        />
-      </div>
-
-      {/* Content */}
-      <div className="p-6 flex flex-col flex-grow">
-        {/* Price */}
-        <div className="mb-4">
-          <span className="text-3xl font-bold text-green-50">{price}</span>
-          <span className="text-sm text-[#7AC2EB]/60 ml-1">/{priceLabel}</span>
-        </div>
-
-        {/* Title */}
-        <h3 className="text-xl font-bold text-green-50 mb-2">{title}</h3>
-
-        {/* Description */}
-        <p className="text-[#BDE0F5]/70 text-sm leading-relaxed mb-5">
-          {description}
-        </p>
-
-        {/* Features */}
-        <ul className="space-y-2 mb-6 flex-grow">
-          {features.map((feature, index) => (
-            <li
-              key={index}
-              className="flex items-start gap-2 text-sm text-[#BDE0F5]"
-            >
-              <span className="text-[#00c4aa] mt-1">•</span>
-              {feature}
-            </li>
-          ))}
-        </ul>
-
-        {/* Link */}
-        {href.startsWith("http") ? (
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`inline-flex items-center gap-1 font-semibold transition-colors group ${
-              featured
-                ? "text-[#00c4aa] hover:text-white"
-                : "text-[#7AC2EB] hover:text-[#00c4aa]"
-            }`}
-          >
-            {linkText}
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </a>
-        ) : (
-          <Link
-            href={href}
-            className={`inline-flex items-center gap-1 font-semibold transition-colors group ${
-              featured
-                ? "text-[#00c4aa] hover:text-white"
-                : "text-[#7AC2EB] hover:text-[#00c4aa]"
-            }`}
-          >
-            {linkText}
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
-        )}
-      </div>
-    </div>
-  );
-}
-
-const services: ServiceCardProps[] = [
+const services: Service[] = [
   {
-    title: "Minecraft Servers",
-    description:
-      "Game servers managed via Pterodactyl Panel.",
-    price: "$1",
-    priceLabel: "month",
-    features: [
-      "Pterodactyl Panel Beta",
-      "Switch between games",
-      "Global locations",
-      "Custom startup command",
-      "Instant setup",
-    ],
-    imageSrc: "/minecraftgrass.png",
-    imageAlt: "Minecraft",
+    title: "Minecraft servers",
+    price: "from $1 / month",
+    art: { src: "/minecraftgrass.png", width: 256, height: 256, size: "h-[70%]" },
     linkText: "View plans",
     href: "/game",
-    featured: true,
   },
   {
-    title: "Game/App Servers",
-    description: "Game and application servers managed via Pterodactyl Panel.",
-    price: "$1",
-    priceLabel: "month",
-    features: [
-      "Pterodactyl Panel Beta",
-      "Switch between games",
-      "Global locations",
-      "Jailed shell access",
-      "Instant setup",
-    ],
-    imageSrc: "/discordbot.png",
-    imageAlt: "Discord Bot",
-    href: "/game",
+    title: "Game/app servers",
+    price: "from $1 / month",
+    art: { src: "/discordbot.png", width: 1000, height: 1000, size: "h-[70%]" },
     linkText: "View plans",
+    href: "/game",
   },
   {
-    title: "Website Hosting",
-    description:
-      "Shared hosting supporting PHP, Python, and NodeJS.",
-    price: "$2",
-    priceLabel: "month",
-    features: [
-      "cPanel control panel",
-      "Multiple languages supported",
-      "WordPress installer",
-      "Managed service",
-      "Instant setup",
-    ],
-    imageSrc: "/web.png",
-    imageAlt: "Website Hosting",
+    title: "Website hosting",
+    price: "from $2 / month",
+    art: { src: "/web.png", width: 549, height: 547, size: "h-[62%]" },
+    linkText: "View plans",
     href: "/web",
-    linkText: "View plans",
   },
   {
-    title: "Private Cloud",
-    description:
-      "Private cloud servers with dedicated resources and full root access.",
-    price: "Custom",
-    priceLabel: "quote",
-    features: [
-      "Install your own OS",
-      "Dedicated resources",
-      "Full root access",
-      "DDoS protection available",
-      "Scalable resources",
-    ],
-    imageSrc: "/cloud.png",
+    title: "Private cloud",
+    price: "custom pricing",
+    art: { src: "/cloud.png", width: 1500, height: 1500, size: "h-[78%]" },
+    linkText: "Contact us",
     href: "https://foxomy.com/billing/submitticket.php?step=2&deptid=2",
-    imageAlt: "Private Cloud",
-    linkText: "Get a quote",
   },
 ];
 
+// The whole tile is the link, so a click anywhere on it works. Its last line
+// still reads as a link, and lights up when the pointer is anywhere on the tile.
+const tileClass = "home-tile-link group relative block h-full";
+const linkClass = "text-home-link underline group-hover:text-home-ink";
+
+function ServiceTile({ service }: { service: Service }) {
+  const tile = (
+    <>
+      <div className="relative flex aspect-[16/10] items-center justify-center bg-home-slot">
+        {/* Decorative: the title right below names the service */}
+        <Image
+          src={service.art.src}
+          alt=""
+          width={service.art.width}
+          height={service.art.height}
+          className={`${service.art.size} w-auto`}
+        />
+        <span className="absolute bottom-0 left-0 home-cut-tag bg-home-teal pt-1 pr-[13px] pb-[5px] pl-2.5 font-display text-[13px]/[18px] font-semibold text-home-on-teal">
+          {service.price}
+        </span>
+      </div>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 px-3 pt-2.5 pb-3 text-[12.5px]">
+        <h3 className="font-display text-[15px]/[1.3] font-semibold text-home-ink">
+          {service.title}
+        </h3>
+        <span className={linkClass}>{service.linkText}</span>
+      </div>
+    </>
+  );
+
+  return service.href.startsWith("http") ? (
+    <a
+      href={service.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={tileClass}
+    >
+      {tile}
+    </a>
+  ) : (
+    <Link href={service.href} className={tileClass}>
+      {tile}
+    </Link>
+  );
+}
+
 export function ServicesSection() {
   return (
+    // No background of its own: the carousel picture hangs over this padding.
     <section
-      className="relative py-16 md:py-24 bg-grid-pattern"
-      style={{
-        backgroundColor: "#030F16",
-      }}
+      id="plans"
+      className="mx-auto w-full max-w-[1120px] scroll-mt-16 px-5 pt-[30px]"
     >
-      {/* Subtle gradient overlays */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div
-          className="absolute top-0 left-0 w-1/2 h-1/2 opacity-20"
-          style={{
-            background:
-              "radial-gradient(ellipse at top left, rgba(17,168,169,0.3) 0%, transparent 70%)",
-          }}
-        />
-        <div
-          className="absolute top-0 right-0 w-1/2 h-1/2 opacity-20"
-          style={{
-            background:
-              "radial-gradient(ellipse at top right, rgba(4,129,205,0.3) 0%, transparent 70%)",
-          }}
-        />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section header */}
-        <div className="max-w-2xl mb-12">
-          {/* Accent line */}
-          <div className="w-16 h-1 accent-line-gradient mb-6" />
-          <h2 className="text-3xl md:text-4xl font-bold text-green-50 mb-4">
-            Our Services
-          </h2>
-          <p className="text-[#BDE0F5]/70 text-lg">
-            High-performance hosting for games, applications, and websites.
-          </p>
-        </div>
-
-        {/* Services grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {services.map((service) => (
-            <ServiceCard key={service.title} {...service} />
-          ))}
-        </div>
-      </div>
+      <SectionTitle scribble="services">Our services</SectionTitle>
+      <ul className="home-drop grid grid-cols-1 gap-[18px] min-[480px]:grid-cols-2 min-[900px]:grid-cols-4">
+        {services.map((service, i) => (
+          <li
+            key={service.title}
+            className={`home-cut-tile-${i + 1} bg-home-box [--home-slot:#34373C]`}
+          >
+            <ServiceTile service={service} />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

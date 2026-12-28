@@ -4,6 +4,11 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { MainNavbar } from "@/components/MainNavbar";
 import { SignalBar, pingToSignalState } from "@/components/SignalBar";
 import {
+  createPingSocket,
+  onPageReturn,
+  type PingSocket,
+} from "@/lib/pingSocket";
+import {
   locations,
   addons,
   getPlansForLocation,
@@ -115,7 +120,10 @@ export default function GameHostingPage() {
   );
   const [selectedPlan, setSelectedPlan] = useState<Plan | null>(null);
   const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
-  const [pings, setPings] = useState<Record<string, number | null>>({});
+  // null for every location until its first reading ("..." on the page)
+  const [pings, setPings] = useState<Record<string, number | null>>(() =>
+    Object.fromEntries(locations.map((location) => [location.codename, null]))
+  );
   const [pollingBar, setPollingBar] = useState(0);
   const [pollingDirection, setPollingDirection] = useState(1);
   const [showStorageTooltip, setShowStorageTooltip] = useState<string | null>(
@@ -126,7 +134,8 @@ export default function GameHostingPage() {
   const [mapPosition, setMapPosition] = useState(INITIAL_POSITION);
   const [isMapTransitioning, setIsMapTransitioning] = useState(false);
 
-  const websocketsRef = useRef<Record<string, WebSocket>>({});
+  // One self-reconnecting ping connection per location (see lib/pingSocket)
+  const pingSocketsRef = useRef<PingSocket[]>([]);
 
   // Check dedicated IP availability
   const { availability: dedicatedIPAvailability, loading: dedicatedIPLoading } =
@@ -151,97 +160,43 @@ export default function GameHostingPage() {
     return () => clearInterval(interval);
   }, [pollingDirection]);
 
-  // Start ping measurements
-  const startPingMeasurements = useCallback(() => {
-    // Reset all pings to null (polling state)
-    const initialPings: Record<string, number | null> = {};
-    locations.forEach((location) => {
-      initialPings[location.codename] = null;
-    });
-    setPings(initialPings);
-
-    // Clean up existing websockets
-    Object.values(websocketsRef.current).forEach((ws) => {
-      if ((ws as any)._pingInterval) {
-        clearInterval((ws as any)._pingInterval);
-      }
-      ws.close();
-    });
-    websocketsRef.current = {};
-
-    // Create new websockets
-    locations.forEach((location) => {
-      try {
-        const ws = new WebSocket(location.wsUrl);
-
-        ws.onopen = () => {
-          const pingInterval = setInterval(() => {
-            if (ws.readyState === WebSocket.OPEN) {
-              const sendTime = Date.now();
-              ws.send("PING 0");
-              (ws as any)._lastPingTime = sendTime;
-            }
-          }, 2000);
-
-          (ws as any)._pingInterval = pingInterval;
-        };
-
-        ws.onmessage = (event) => {
-          const message = event.data;
-          if (message.startsWith("PONG")) {
-            const sendTime = (ws as any)._lastPingTime;
-            if (sendTime) {
-              const receiveTime = Date.now();
-              const ping = receiveTime - sendTime;
-              setPings((prev) => {
-                const currentPing = prev[location.codename];
-                // Only update if no previous ping, previous was error, or new ping is lower
-                if (
-                  currentPing === null ||
-                  currentPing < 0 ||
-                  ping < currentPing
-                ) {
-                  return {
-                    ...prev,
-                    [location.codename]: ping,
-                  };
-                }
-                return prev;
-              });
-            }
-          }
-        };
-
-        ws.onerror = () => {
-          setPings((prev) => ({
-            ...prev,
-            [location.codename]: -1,
-          }));
-        };
-
-        websocketsRef.current[location.codename] = ws;
-      } catch {
-        setPings((prev) => ({
-          ...prev,
-          [location.codename]: -1,
-        }));
-      }
-    });
-  }, []);
-
-  // Initialize ping measurements on mount
+  // Measure the ping to every location for as long as the page is open. Each
+  // connection reopens by itself when it drops; coming back to the page or
+  // getting the network back makes the ones that are waiting try at once
+  // instead of sitting out the rest of their retry delay.
   useEffect(() => {
-    startPingMeasurements();
+    const sockets = locations.map((location) =>
+      createPingSocket(location.wsUrl, (reading) =>
+        setPings((prev) => {
+          const current = prev[location.codename];
+          // A location shows the best time measured so far: a new time only
+          // replaces one that is slower. "..." and ERR always go through.
+          const noBetter =
+            reading !== null &&
+            reading >= 0 &&
+            current !== null &&
+            current >= 0 &&
+            reading >= current;
+          return noBetter ? prev : { ...prev, [location.codename]: reading };
+        })
+      )
+    );
+    pingSocketsRef.current = sockets;
+    const stopListening = onPageReturn(() =>
+      sockets.forEach((socket) => socket.wake())
+    );
 
     return () => {
-      Object.values(websocketsRef.current).forEach((ws) => {
-        if ((ws as any)._pingInterval) {
-          clearInterval((ws as any)._pingInterval);
-        }
-        ws.close();
-      });
+      stopListening();
+      sockets.forEach((socket) => socket.close());
+      pingSocketsRef.current = [];
     };
-  }, [startPingMeasurements]);
+  }, []);
+
+  // "Refresh pings": back to the measuring state, on fresh connections
+  const startPingMeasurements = useCallback(() => {
+    pingSocketsRef.current.forEach((socket) => socket.restart());
+  }, []);
 
   // Clear selected addons when location changes (some addons may not be available at the new location)
   useEffect(() => {

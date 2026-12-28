@@ -24,7 +24,7 @@ export const menuItems: MenuItem[] = [
   { name: "Minecraft", href: "/game" },
   { name: "Web", href: "/web" },
   { name: "Blog", href: "/blog" },
-  { name: "Research", href: "/research" },
+  // { name: "Research", href: "/research" },
   {
     name: "Resources",
     children: [
@@ -77,7 +77,7 @@ export const footerSections: FooterSection[] = [
     links: [
       { label: "Team", href: "/team" },
       { label: "Blog", href: "/blog" },
-      { label: "Research", href: "/research" },
+      // { label: "Research", href: "/research" },
       { label: "Careers", href: "/careers" },
       // { label: "The Akogeno Act", href: "/akogeno" },
     ],

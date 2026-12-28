@@ -8,29 +8,31 @@ interface ApiStats {
   total_servers_deployed: string;
 }
 
-function StatSkeleton() {
-  return (
-    <div className="animate-pulse">
-      {/* Match exact height of text-4xl/5xl/6xl font-bold */}
-      <div className="text-4xl md:text-5xl lg:text-6xl font-bold leading-none">
-        <span className="inline-block h-[1em] w-20 md:w-24 bg-gradient-to-r from-[#0D3A54]/60 to-[#092B3E]/60 rounded" />
-      </div>
-      {/* Match exact height of text-sm with mt-1 */}
-      <div className="text-sm font-medium mt-1">
-        <span className="inline-block h-[1em] w-24 md:w-28 bg-[#7AC2EB]/20 rounded-sm" />
-      </div>
-    </div>
-  );
+interface Fact {
+  label: string;
+  /** null while a live number is still loading. */
+  value: string | null;
 }
 
 function formatNumber(num: number | string): string {
   const n = typeof num === "string" ? parseInt(num, 10) : num;
-  return n.toLocaleString();
+  return n.toLocaleString("en-US");
 }
+
+const fixedFacts: Fact[] = [
+  { label: "In business since", value: "2020" },
+  { label: "Uptime", value: "99.9%" },
+];
+
+// Shown in place of the live numbers if the statistics API cannot be reached.
+const fallbackFacts: Fact[] = [
+  { label: "Server locations", value: "7" },
+  { label: "Money-back guarantee", value: "180 days" },
+];
 
 export function StatsSection() {
   const [apiStats, setApiStats] = useState<ApiStats | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     async function fetchStats() {
@@ -38,84 +40,52 @@ export function StatsSection() {
         const res = await fetch(
           "https://fur1.foxomy.com/rustapps/getclientcount"
         );
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data: ApiStats = await res.json();
         setApiStats(data);
       } catch (error) {
         console.error("Failed to fetch stats:", error);
-      } finally {
-        setIsLoading(false);
+        setFailed(true);
       }
     }
 
     fetchStats();
   }, []);
 
-  const stats = [
+  const liveFacts: Fact[] = [
     {
-      value: apiStats ? "" + formatNumber(apiStats.active_customers) : null,
-      label: "Active Clients",
-      subLabel: apiStats
-        ? `OUT OF ${formatNumber(apiStats.total_customers)} TOTAL`
-        : null,
-      isApi: true,
+      label: apiStats
+        ? `Active clients (of ${formatNumber(apiStats.total_customers)} total)`
+        : "Active clients",
+      value: apiStats ? formatNumber(apiStats.active_customers) : null,
     },
     {
+      label: "Servers deployed",
       value: apiStats ? formatNumber(apiStats.total_servers_deployed) : null,
-      label: "Servers Deployed",
-      isApi: true,
-    },
-    {
-      value: "5 Years",
-      label: "Of Business Since 2020",
-      isApi: false,
-    },
-    {
-      value: "99.9%",
-      label: "Uptime",
-      isApi: false,
     },
   ];
 
-  return (
-    <section className="relative py-14 md:py-16 bg-[#030F16] border-b border-white/10 overflow-hidden">
-      {/* Subtle shine gradient */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(0,196,170,0.03) 0%, transparent 40%)",
-        }}
-      />
-      {/* Accent line at bottom */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-24 h-1 accent-line-gradient" />
+  const facts = failed
+    ? [...fixedFacts, ...fallbackFacts]
+    : [...liveFacts, ...fixedFacts];
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap justify-between items-baseline gap-y-10">
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="w-1/2 md:w-auto text-center md:text-left"
-            >
-              {stat.isApi && isLoading ? (
-                <StatSkeleton />
-              ) : (
-                <div className="relative">
-                  <div className="text-4xl md:text-5xl lg:text-6xl font-bold text-green-50 tracking-tight leading-none">
-                    {stat.value}
-                  </div>
-                  <div className="text-[#7AC2EB] text-sm font-medium mt-1 uppercase tracking-wide">
-                    {stat.label}
-                  </div>
-                  {"subLabel" in stat && stat.subLabel && (
-                    <div className="absolute left-0 right-0 text-center md:text-left text-[#7AC2EB]/40 text-xs">
-                      {stat.subLabel}
-                    </div>
-                  )}
-                </div>
-              )}
+  return (
+    <section className="mt-[34px] border-t border-home-line">
+      <div className="mx-auto w-full max-w-[1120px] px-5">
+        <dl className="grid grid-cols-2 gap-x-[18px] min-[640px]:grid-cols-4">
+          {facts.map((fact) => (
+            <div key={fact.label} className="pt-4 pb-[34px]">
+              <dt className="text-[12px] text-home-muted">{fact.label}</dt>
+              <dd
+                className="font-display text-[28px]/[1.2] font-light text-home-ink"
+                aria-busy={fact.value === null}
+              >
+                {/* The non-breaking space keeps the row height while loading. */}
+                {fact.value ?? " "}
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );
