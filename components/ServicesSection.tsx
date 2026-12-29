@@ -1,74 +1,106 @@
 import Image from "next/image";
 import Link from "next/link";
+import { StatsSection } from "@/components/StatsSection";
+import { SectionEdge } from "@/components/ui/section-edge";
 import { SectionTitle } from "@/components/ui/section-title";
 
 interface Service {
   title: string;
+  text: string;
   /** Text on the teal tag over the picture. */
   price: string;
-  /** Picture over the title; "size" is its height inside the picture area. */
-  art: { src: string; width: number; height: number; size: string };
+  picture: { src: string; alt: string; width: number; height: number };
   linkText: string;
   href: string;
+  /** Seven of the twelve columns instead of five. */
+  wide?: boolean;
 }
 
 const services: Service[] = [
   {
     title: "Minecraft servers",
+    text: "Modpacks from Modrinth, CurseForge and Feed The Beast.",
     price: "from $1 / month",
-    art: { src: "/minecraftgrass.png", width: 256, height: 256, size: "h-[70%]" },
+    picture: {
+      src: "/imgs/home/service-minecraft.webp",
+      alt: "Minecraft characters walking out of a cave into a forest",
+      width: 1400,
+      height: 620,
+    },
     linkText: "View plans",
     href: "/game",
+    wide: true,
   },
   {
     title: "Game/app servers",
+    text: "Palworld, Hytale, Discord bots and more.",
     price: "from $1 / month",
-    art: { src: "/discordbot.png", width: 1000, height: 1000, size: "h-[70%]" },
+    picture: {
+      src: "/imgs/home/service-game.webp",
+      alt: "Someone playing on a PC with a lit keyboard",
+      width: 1000,
+      height: 620,
+    },
     linkText: "View plans",
     href: "/game",
   },
   {
     title: "Website hosting",
+    text: "cPanel, free SSL and daily offsite backups.",
     price: "from $2 / month",
-    art: { src: "/web.png", width: 549, height: 547, size: "h-[62%]" },
+    picture: {
+      src: "/imgs/home/service-web.webp",
+      alt: "Someone browsing website designs on a laptop",
+      width: 1000,
+      height: 620,
+    },
     linkText: "View plans",
     href: "/web",
   },
   {
     title: "Private cloud",
+    text: "Tell us what you need.",
     price: "custom pricing",
-    art: { src: "/cloud.png", width: 1500, height: 1500, size: "h-[78%]" },
+    picture: {
+      src: "/imgs/home/service-cloud.webp",
+      alt: "An aisle between two rows of server cabinets",
+      width: 1400,
+      height: 620,
+    },
     linkText: "Contact us",
     href: "https://foxomy.com/billing/submitticket.php?step=2&deptid=2",
+    wide: true,
   },
 ];
 
 // The whole tile is the link, so a click anywhere on it works. Its last line
 // still reads as a link, and lights up when the pointer is anywhere on the tile.
-const tileClass = "home-tile-link group relative block h-full";
-const linkClass = "text-home-link underline group-hover:text-home-ink";
+const tileClass =
+  "home-tile-link home-cut-tile group relative flex h-full flex-col bg-home-box";
 
 function ServiceTile({ service }: { service: Service }) {
   const tile = (
     <>
-      <div className="relative flex aspect-[16/10] items-center justify-center bg-home-slot">
-        {/* Decorative: the title right below names the service */}
+      <div className="relative overflow-hidden">
         <Image
-          src={service.art.src}
-          alt=""
-          width={service.art.width}
-          height={service.art.height}
-          className={`${service.art.size} w-auto`}
+          src={service.picture.src}
+          alt={service.picture.alt}
+          width={service.picture.width}
+          height={service.picture.height}
+          className="block h-[190px] w-full object-cover transition-transform duration-300 group-hover:scale-[1.025] motion-reduce:transition-none min-[860px]:h-[292px]"
         />
-        <span className="absolute bottom-0 left-0 home-cut-tag bg-home-teal pt-1 pr-[13px] pb-[5px] pl-2.5 font-display text-[13px]/[18px] font-semibold text-home-on-teal">
+        <span className="home-cut-tag absolute bottom-0 left-0 bg-home-teal pr-4 pl-5 font-display text-[15px]/[32px] font-semibold text-home-on-teal">
           {service.price}
         </span>
       </div>
-      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 px-3 pt-2.5 pb-3 text-[12.5px]">
-        <h3 className="font-display text-[15px]/[1.3] font-semibold text-home-ink">
+      <div className="flex flex-1 flex-wrap items-baseline gap-x-5 gap-y-1 px-5 pt-4 pb-[22px]">
+        <h3 className="basis-full font-display text-[20px]/[1.3] font-semibold text-home-ink">
           {service.title}
         </h3>
-        <span className={linkClass}>{service.linkText}</span>
+        <p className="flex-[1_1_200px]">{service.text}</p>
+        <span className="text-home-link underline group-hover:text-home-ink">
+          {service.linkText}
+        </span>
       </div>
     </>
   );
@@ -91,22 +123,27 @@ function ServiceTile({ service }: { service: Service }) {
 
 export function ServicesSection() {
   return (
-    // No background of its own: the carousel picture hangs over this padding.
-    <section
-      id="plans"
-      className="mx-auto w-full max-w-[1120px] scroll-mt-16 px-5 pt-[30px]"
-    >
-      <SectionTitle scribble="services">Our services</SectionTitle>
-      <ul className="home-drop grid grid-cols-1 gap-[18px] min-[480px]:grid-cols-2 min-[900px]:grid-cols-4">
-        {services.map((service, i) => (
-          <li
-            key={service.title}
-            className={`home-cut-tile-${i + 1} bg-home-box [--home-slot:#34373C]`}
-          >
-            <ServiceTile service={service} />
-          </li>
-        ))}
-      </ul>
+    // The carousel picture hangs over the padding at the top.
+    <section id="plans" className="relative scroll-mt-4">
+      <div className="home-container pt-[76px] pb-[calc(8vw+48px)] min-[860px]:pt-24 min-[860px]:pb-[calc(6.6vw+30px)]">
+        <SectionTitle scribble="services">Our services</SectionTitle>
+        <ul className="grid gap-[18px] min-[860px]:grid-cols-12">
+          {services.map((service) => (
+            <li
+              key={service.title}
+              className={
+                service.wide
+                  ? "min-[860px]:col-span-7"
+                  : "min-[860px]:col-span-5"
+              }
+            >
+              <ServiceTile service={service} />
+            </li>
+          ))}
+        </ul>
+        <StatsSection />
+      </div>
+      <SectionEdge shape="b" className="fill-home-deep" />
     </section>
   );
 }

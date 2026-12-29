@@ -33,7 +33,7 @@ export function SectionTitle({
   return (
     <h2
       className={cn(
-        "relative mb-[26px] inline-block font-display text-[28px]/[1.2] font-light tracking-[-0.01em] text-home-ink",
+        "relative mb-7 inline-block font-display text-[32px]/[1.2] font-light tracking-[-0.01em] text-home-ink",
         className
       )}
     >

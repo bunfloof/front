@@ -56,37 +56,37 @@ const faqs: FAQ[] = [
 
 export function FAQSection() {
   return (
-    <section className="home-light home-edge-faq relative -mt-4 grow bg-white pt-3.5">
-      <div className="mx-auto grid w-full max-w-[1120px] grid-cols-1 gap-x-12 gap-y-8 px-5 pt-11 pb-[62px] min-[900px]:grid-cols-[minmax(0,1fr)_340px]">
-        <div>
-          <SectionTitle scribble="faq">Frequently asked questions</SectionTitle>
-          {/* Native disclosure: every answer starts closed and works without JS. */}
-          {faqs.map((faq) => (
-            <details
-              key={faq.question}
-              className="group border-b border-home-line first-of-type:border-t"
-            >
-              <summary className="flex cursor-pointer list-none justify-between gap-4 py-[11px] text-[13.5px] text-home-ink [&::-webkit-details-marker]:hidden">
-                {faq.question}
-                <span aria-hidden className="text-home-link group-open:hidden">
-                  +
-                </span>
-                <span
-                  aria-hidden
-                  className="hidden text-home-link group-open:inline"
-                >
-                  &minus;
-                </span>
-              </summary>
-              <p className="pr-6 pb-3 text-[12.5px]/[1.5]">{faq.answer}</p>
-            </details>
-          ))}
-        </div>
-        <aside className="home-drop flex flex-col gap-5">
-          <LatestNews />
-          <FeaturedPartnerSection />
-        </aside>
+    <section
+      id="faq"
+      className="grid scroll-mt-4 items-start gap-x-[72px] gap-y-10 pt-[76px] min-[860px]:grid-cols-[minmax(0,1fr)_310px]"
+    >
+      <div>
+        <SectionTitle scribble="faq" className="mb-[26px]">
+          Frequently asked questions
+        </SectionTitle>
+        {/* Native disclosure: every answer starts closed and works without JS. */}
+        {faqs.map((faq) => (
+          <details
+            key={faq.question}
+            className="group border-b border-home-line first-of-type:border-t"
+          >
+            <summary className="flex cursor-pointer list-none justify-between gap-4 py-[13px] text-[14.5px] text-home-ink [&::-webkit-details-marker]:hidden">
+              {faq.question}
+              <span aria-hidden className="group-open:hidden">
+                +
+              </span>
+              <span aria-hidden className="hidden group-open:inline">
+                &minus;
+              </span>
+            </summary>
+            <p className="pr-6 pb-4">{faq.answer}</p>
+          </details>
+        ))}
       </div>
+      <aside>
+        <LatestNews />
+        <FeaturedPartnerSection />
+      </aside>
     </section>
   );
 }

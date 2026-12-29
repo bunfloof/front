@@ -30,6 +30,7 @@ const fallbackFacts: Fact[] = [
   { label: "Money-back guarantee", value: "180 days" },
 ];
 
+/** The four numbers under the services. */
 export function StatsSection() {
   const [apiStats, setApiStats] = useState<ApiStats | null>(null);
   const [failed, setFailed] = useState(false);
@@ -70,23 +71,19 @@ export function StatsSection() {
     : [...liveFacts, ...fixedFacts];
 
   return (
-    <section className="mt-[34px] border-t border-home-line">
-      <div className="mx-auto w-full max-w-[1120px] px-5">
-        <dl className="grid grid-cols-2 gap-x-[18px] min-[640px]:grid-cols-4">
-          {facts.map((fact) => (
-            <div key={fact.label} className="pt-4 pb-[34px]">
-              <dt className="text-[12px] text-home-muted">{fact.label}</dt>
-              <dd
-                className="font-display text-[28px]/[1.2] font-light text-home-ink"
-                aria-busy={fact.value === null}
-              >
-                {/* The non-breaking space keeps the row height while loading. */}
-                {fact.value ?? " "}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
+    <dl className="mt-11 grid grid-cols-2 gap-x-[18px] gap-y-[22px] border-t border-home-line pt-[22px] min-[860px]:grid-cols-4">
+      {facts.map((fact) => (
+        <div key={fact.label}>
+          <dt className="text-[13px] text-home-muted">{fact.label}</dt>
+          <dd
+            className="mt-0.5 font-display text-[34px]/[1.2] font-light text-home-ink"
+            aria-busy={fact.value === null}
+          >
+            {/* The non-breaking space keeps the row height while loading. */}
+            {fact.value ?? "\u00a0"}
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }

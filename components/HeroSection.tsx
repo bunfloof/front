@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useAnimationFrame, useMotionValue } from "motion/react";
 import { Button } from "@/components/ui/button";
+import { SectionEdge } from "@/components/ui/section-edge";
 
 const SLIDE_DURATION = 6000; // ms each slide stays up while rotating
 
@@ -28,7 +29,7 @@ const slides: Slide[] = [
       href: "https://www.youtube.com/@foxomy/videos",
     },
     picture: {
-      src: "/imgs/blogs/new-tutorial-videos/newyoutubetutorials.jpg",
+      src: "/imgs/home/slide-video.webp",
       alt: "New YouTube tutorials",
     },
   },
@@ -49,8 +50,8 @@ const slides: Slide[] = [
     line: "Built by developers, for developers.",
     cta: { label: "Try the live demo", href: "#panel" },
     picture: {
-      src: "/splitservers.png",
-      alt: "The Foxomy panel showing four servers inside one project",
+      src: "/imgs/home/panel-ampere.webp",
+      alt: "The Foxomy panel showing two running servers",
       anchor: "top-left",
     },
   },
@@ -60,7 +61,7 @@ const slides: Slide[] = [
     line: "Powered by the fastest rated processors in single threading.",
     cta: { label: "View plans", href: "#plans" },
     picture: {
-      src: "/Minecraftwindow.png",
+      src: "/imgs/home/slide-minecraft.webp",
       alt: "Minecraft running on a Foxomy server",
     },
   },
@@ -92,7 +93,24 @@ const slideLayer =
   "col-start-1 row-start-1 transition-[opacity,visibility] duration-[360ms] motion-reduce:transition-none";
 
 const controlButton =
-  "home-cut-control h-[30px] shrink-0 cursor-pointer bg-white/[.14] text-white hover:bg-white/[.22]";
+  "home-cut-control flex h-10 shrink-0 cursor-pointer items-center justify-center bg-white/[.14] text-white hover:bg-white/[.22]";
+
+/** Chevron on the previous and next buttons. */
+function Arrow({ d }: { d: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      width="14"
+      height="14"
+      viewBox="0 0 18 18"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+    >
+      <path d={d} />
+    </svg>
+  );
+}
 
 export function HeroSection() {
   const [index, setIndex] = useState(0);
@@ -135,22 +153,16 @@ export function HeroSection() {
     <section
       aria-roledescription="carousel"
       aria-label="What's new"
-      className="relative z-[1] pt-16"
+      className="home-soil relative z-[2] pt-[84px] pb-[calc(5vw+14px)]"
     >
-      {/* The band's background: it reaches 12px below the band, under the
-          hanging picture, and ends in an uneven edge. */}
-      <div
-        aria-hidden
-        className="home-edge-hero absolute inset-x-0 top-0 -bottom-3 -z-10 bg-home-deep"
-      />
-      <div className="mx-auto w-full max-w-[1280px] px-5">
-        <div className="grid grid-cols-1 items-start gap-y-6 pt-1.5 min-[1200px]:grid-cols-[minmax(0,1fr)_620px] min-[1200px]:gap-x-11">
-          <div>
-            <div
-              className="mt-[26px] grid min-[1200px]:min-h-[178px]"
-              aria-live={mode === "auto" ? "off" : "polite"}
-            >
-              {slides.map((slide, i) => (
+      <SectionEdge shape="a" className="fill-home-page" />
+      <div className="home-container relative grid grid-cols-1 items-start gap-x-12 gap-y-[26px] min-[1100px]:grid-cols-[minmax(0,1fr)_620px]">
+        <div className="pt-[34px]">
+          <div className="grid" aria-live={mode === "auto" ? "off" : "polite"}>
+            {slides.map((slide, i) => {
+              // One h1 for the page; the other slides are headings below it.
+              const Title = i === 0 ? "h1" : "h2";
+              return (
                 <div
                   key={slide.tab}
                   inert={i !== index}
@@ -158,12 +170,12 @@ export function HeroSection() {
                     i === index ? "visible opacity-100" : "invisible opacity-0"
                   }`}
                 >
-                  <h1 className="text-balance font-display text-[30px]/[1.12] font-extralight tracking-[-0.01em] text-white sm:text-[38px]/[1.12]">
+                  <Title className="font-display text-[clamp(30px,3vw,42px)]/[1.12] font-extralight tracking-[-0.01em] text-balance text-white">
                     {slide.title}
-                  </h1>
-                  <p className="mt-2 text-[15px]">{slide.line}</p>
-                  <p className="mt-4">
-                    <Button variant="teal" size="compact" asChild>
+                  </Title>
+                  <p className="mt-2.5 text-[15px]">{slide.line}</p>
+                  <p className="mt-5">
+                    <Button variant="teal" size="home" asChild>
                       {slide.cta.href.startsWith("http") ? (
                         <a
                           href={slide.cta.href}
@@ -178,82 +190,82 @@ export function HeroSection() {
                     </Button>
                   </p>
                 </div>
-              ))}
-            </div>
+              );
+            })}
+          </div>
 
-            {/* On narrow screens the tabs take a full row, buttons wrap below */}
-            <div className="mt-4 flex flex-wrap items-start gap-2">
-              <div className="flex min-w-0 basis-full gap-1.5 min-[480px]:mr-2 min-[480px]:flex-1 min-[480px]:basis-0">
-                {slides.map((slide, i) => (
-                  <button
-                    key={slide.tab}
-                    type="button"
-                    onClick={() => show(i)}
-                    aria-current={i === index ? "true" : undefined}
-                    className={`relative min-w-0 flex-1 cursor-pointer border-t-2 border-white/[.16] pt-2 text-left text-[12px]/[1.3] ${
-                      i === index ? "text-white" : "text-[#8D939B]"
-                    }`}
-                  >
+          {/* On narrow screens the tabs take a full row, buttons wrap below */}
+          <div className="mt-[34px] flex flex-wrap items-start gap-2">
+            <div className="flex flex-[1_1_300px] gap-1.5">
+              {slides.map((slide, i) => (
+                <button
+                  key={slide.tab}
+                  type="button"
+                  onClick={() => show(i)}
+                  aria-current={i === index ? "true" : undefined}
+                  className={`min-w-0 flex-1 cursor-pointer text-left text-[13px]/[40px] ${
+                    i === index ? "text-white" : "text-[#A3A9B1]"
+                  }`}
+                >
+                  <span aria-hidden className="block h-0.5 bg-white/[.18]">
                     {i === index && (
                       <motion.span
-                        aria-hidden
-                        className="absolute -top-0.5 left-0 h-0.5 w-full origin-left bg-home-teal"
+                        className="block h-full origin-left bg-home-teal"
                         style={{ scaleX: mode === "manual" ? 1 : progress }}
                       />
                     )}
-                    {slide.tab}
-                  </button>
-                ))}
-              </div>
+                  </span>
+                  {slide.tab}
+                </button>
+              ))}
+            </div>
+            <div className="flex gap-2">
               <button
                 type="button"
                 onClick={() => show(index - 1)}
                 aria-label="Previous slide"
-                className={`${controlButton} w-[30px] text-[13px]/[1]`}
+                className={`${controlButton} w-10`}
               >
-                &lsaquo;
+                <Arrow d="M11 3 5 9l6 6" />
               </button>
               <button
                 type="button"
                 onClick={() => show(index + 1)}
                 aria-label="Next slide"
-                className={`${controlButton} w-[30px] text-[13px]/[1]`}
+                className={`${controlButton} w-10`}
               >
-                &rsaquo;
+                <Arrow d="m7 3 6 6-6 6" />
               </button>
               <button
                 type="button"
                 onClick={toggle}
-                className={`${controlButton} px-2.5 text-[12px]/[1]`}
+                className={`${controlButton} w-[68px] text-[13px]`}
               >
                 {mode === "auto" ? "Pause" : "Play"}
               </button>
             </div>
           </div>
+        </div>
 
-          {/* Hangs 30px below the band, over the top of the services section */}
-          <div className="relative z-10 -mb-[30px] grid drop-shadow-[0_12px_20px_rgba(0,0,0,0.55)]">
-            {slides.map((slide, i) => (
-              <div
-                key={slide.tab}
-                aria-hidden={i !== index}
-                className={`${slideLayer} ${
-                  i === index ? "visible opacity-100" : "invisible opacity-0"
-                } aspect-[620/320] w-full min-[1200px]:aspect-auto min-[1200px]:h-80`}
-              >
-                <Image
-                  src={slide.picture.src}
-                  alt={slide.picture.alt}
-                  width={1400}
-                  height={800}
-                  priority={i === 0}
-                  className={`block h-full w-full object-cover ${
-                    slide.picture.anchor === "top-left" ? "object-left-top" : ""
-                  }`}
-                />
-              </div>
-            ))}
-          </div>
+        {/* Hangs below the band, over the top of the services section */}
+        <div className="relative mx-2 -mb-[34px] grid drop-shadow-[0_12px_20px_rgba(0,0,0,0.55)] min-[1100px]:mx-0 min-[1100px]:-mb-[86px]">
+          {slides.map((slide, i) => (
+            <Image
+              key={slide.tab}
+              src={slide.picture.src}
+              alt={slide.picture.alt}
+              aria-hidden={i !== index}
+              width={1280}
+              height={720}
+              loading={i === 0 ? "eager" : "lazy"}
+              fetchPriority={i === 0 ? "high" : "auto"}
+              className={`${slideLayer} ${
+                i === index ? "visible opacity-100" : "invisible opacity-0"
+              } block aspect-[640/340] w-full object-cover ${
+                slide.picture.anchor === "top-left" ? "object-left-top" : ""
+              }`}
+            />
+          ))}
         </div>
       </div>
     </section>

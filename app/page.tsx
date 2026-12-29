@@ -2,13 +2,22 @@ import { Mulish } from "next/font/google";
 import { MainNavbar } from "@/components/MainNavbar";
 import { HeroSection } from "@/components/HeroSection";
 import { ServicesSection } from "@/components/ServicesSection";
-import { StatsSection } from "@/components/StatsSection";
 import { ServerLocationsSection } from "@/components/ServerLocationsSection";
 import { PanelDemoSection } from "@/components/PanelDemoSection";
+import { PanelDemoProvider } from "@/components/home/PanelDemo";
+import { WorldsSection } from "@/components/home/WorldsSection";
+import { ProgramsSection } from "@/components/home/ProgramsSection";
+import {
+  EverythingElseSection,
+  MinecraftSection,
+  ServerToolsSection,
+} from "@/components/home/PanelFeatureSections";
+import { ReviewsSection } from "@/components/home/ReviewsSection";
 import { SupportSection } from "@/components/SupportSection";
 import { FAQSection } from "@/components/FAQSection";
 import { GuaranteeSection } from "@/components/GuaranteeSection";
 import { HomeFooter } from "@/components/HomeFooter";
+import { SectionEdge } from "@/components/ui/section-edge";
 
 // Display face for the thin headings; small text stays in the Verdana stack.
 const mulish = Mulish({
@@ -29,16 +38,29 @@ export default function Home() {
         <MainNavbar />
       </div>
       <div
-        className={`${mulish.variable} home hide-global-footer flex min-h-screen flex-col bg-home-page font-verdana text-[14px]/[1.5] text-home-text subpixel-antialiased`}
+        className={`${mulish.variable} home hide-global-footer relative flex min-h-screen flex-col overflow-x-clip bg-home-page font-verdana text-[14px]/[1.55] text-home-text subpixel-antialiased`}
       >
         <main className="flex grow flex-col">
           <HeroSection />
           <ServicesSection />
-          <StatsSection />
           <ServerLocationsSection />
-          <PanelDemoSection />
-          <SupportSection />
-          <FAQSection />
+          {/* The links in the feature sections open in the demo's window */}
+          <PanelDemoProvider>
+            <PanelDemoSection />
+            <WorldsSection />
+            <div className="home-light relative bg-white">
+              <div className="home-container pt-[52px] pb-2 min-[860px]:pt-[50px] min-[860px]:pb-[calc(3.3vw-10px)]">
+                <ProgramsSection />
+                <MinecraftSection />
+                <ServerToolsSection />
+                <EverythingElseSection />
+                <ReviewsSection />
+                <FAQSection />
+                <SupportSection />
+              </div>
+              <SectionEdge shape="e" className="fill-home-teal" />
+            </div>
+          </PanelDemoProvider>
           <GuaranteeSection />
         </main>
         <HomeFooter />

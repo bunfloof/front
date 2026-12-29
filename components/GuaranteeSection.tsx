@@ -3,13 +3,13 @@ import { Button } from "@/components/ui/button";
 
 export function GuaranteeSection() {
   return (
-    <section className="home-edge-guarantee relative -mt-4 bg-home-teal pt-3.5 text-home-on-teal">
-      <div className="mx-auto flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-x-5 gap-y-2 px-5 pt-4 pb-[30px]">
-        <p className="font-display text-[20px]/[1.3] font-light">
-          180-day money-back guarantee. We&apos;ve never denied a refund
+    <section className="bg-home-teal text-home-on-teal">
+      <div className="home-container flex flex-wrap items-center justify-between gap-x-8 gap-y-3.5 pt-[22px] pb-3.5">
+        <p className="font-display text-[23px]/[1.35] font-light text-pretty">
+          180-day money-back guarantee. We&rsquo;ve never denied a refund
           request.
         </p>
-        <Button variant="ink" size="compact" asChild>
+        <Button variant="ink" size="home" asChild>
           <Link href="#plans">View plans</Link>
         </Button>
       </div>

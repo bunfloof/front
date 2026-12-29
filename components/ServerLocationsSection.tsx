@@ -15,6 +15,7 @@ import {
   onPageReturn,
   type PingSocket,
 } from "@/lib/pingSocket";
+import { SectionEdge } from "@/components/ui/section-edge";
 import { SectionTitle } from "@/components/ui/section-title";
 
 const geoUrl = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
@@ -313,13 +314,19 @@ export function ServerLocationsSection() {
 
   return (
     // The map is the whole section: it runs edge to edge, under the uneven
-    // edges of this section and the next.
-    <section className="home-edge-locations relative -mt-4 bg-home-map-sea">
+    // edge at its bottom.
+    <section
+      id="locations"
+      className="relative scroll-mt-16 bg-home-map-sea"
+    >
       {/* Title and locations: over the left of the map, above it on narrow screens */}
-      <div className="pointer-events-none relative z-10 flex items-center pt-[58px] pb-2 min-[1024px]:absolute min-[1024px]:inset-0 min-[1024px]:bg-linear-to-r min-[1024px]:from-home-map-sea min-[1024px]:from-25% min-[1024px]:via-home-map-sea/70 min-[1024px]:via-50% min-[1024px]:to-transparent min-[1024px]:to-70% min-[1024px]:py-0">
-        <div className="mx-auto w-full max-w-[1280px] px-5">
+      <div className="pointer-events-none relative z-10 flex items-center pt-[58px] pb-2 min-[1024px]:absolute min-[1024px]:inset-0 min-[1024px]:bg-linear-to-r min-[1024px]:from-home-map-sea min-[1024px]:from-42% min-[1024px]:to-transparent min-[1024px]:to-70% min-[1024px]:pt-0 min-[1024px]:pb-[6.6vw]">
+        <div className="home-container">
           <div className="pointer-events-auto max-w-[520px]">
-            <SectionTitle scribble="locations">
+            <SectionTitle
+              scribble="locations"
+              className="mb-[26px] text-[30px]/[1.2]"
+            >
               Seven locations on three continents
             </SectionTitle>
             <p className="mb-7 max-w-[440px]">
@@ -388,8 +395,13 @@ export function ServerLocationsSection() {
         </div>
       </div>
 
-      {/* Full-width map */}
-      <div className="h-[340px] w-full select-none min-[1024px]:h-[600px]">
+      {/* Full-width map. The uneven edge lies over its lowest 6.6vw. */}
+      <div className="relative h-[calc(340px+6.6vw)] w-full select-none min-[1024px]:h-[calc(600px+6.6vw)]">
+        {/* Land fades in, instead of starting on a straight line */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-linear-to-b from-home-map-sea to-transparent"
+        />
         <ComposableMap
           projection="geoMercator"
           className="h-full w-full"
@@ -630,6 +642,8 @@ export function ServerLocationsSection() {
           </ZoomableGroup>
         </ComposableMap>
       </div>
+      {/* Above the shade behind the title */}
+      <SectionEdge shape="c" className="z-10 fill-white" />
     </section>
   );
 }

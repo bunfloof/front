@@ -38,6 +38,7 @@ const buttonVariants = cva(
         lg: "h-10 px-6 has-[>svg]:px-4",
         xl: "h-12 px-8 has-[>svg]:px-5",
         compact: "py-[9px] pr-[19px] pl-[17px] text-[14px]/[18px]",
+        home: "px-5 text-[15px]/[40px]",
         icon: "size-9",
         "icon-sm": "size-8",
         "icon-lg": "size-10",

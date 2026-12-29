@@ -40,28 +40,22 @@ function isoDate(date: string) {
 
 export function LatestNews() {
   return (
-    <div className="home-cut-news bg-home-box">
-      <h3 className="bg-home-box-head px-3 py-[7px] font-display text-[14px]/[18px] font-semibold text-home-ink">
+    <div id="news">
+      <h3 className="mt-1.5 font-display text-[17px] font-semibold text-home-ink">
         Latest news
       </h3>
-      <ul>
+      <ul className="mt-2.5 grid gap-3">
         {news.map((item) => (
-          <li
-            key={item.href}
-            className="border-t border-home-line px-3 py-2 text-[13px]/[1.4] first:border-t-0"
-          >
-            <time
-              dateTime={isoDate(item.date)}
-              className="block text-[11px] text-home-muted"
-            >
-              {item.date}
-            </time>
+          <li key={item.href}>
             <Link
               href={item.href}
               className="text-home-link underline hover:text-home-ink"
             >
               {item.title}
             </Link>
+            <time dateTime={isoDate(item.date)} className="block">
+              {item.date}
+            </time>
           </li>
         ))}
       </ul>
