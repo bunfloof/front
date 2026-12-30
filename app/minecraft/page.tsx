@@ -191,29 +191,27 @@ export default function GameHostingPage() {
           (ws as any)._pingInterval = pingInterval;
         };
 
-        ws.onmessage = (event) => {
-          const message = event.data;
-          if (message.startsWith("PONG")) {
-            const sendTime = (ws as any)._lastPingTime;
-            if (sendTime) {
-              const receiveTime = Date.now();
-              const ping = receiveTime - sendTime;
-              setPings((prev) => {
-                const currentPing = prev[location.codename];
-                // Only update if no previous ping, previous was error, or new ping is lower
-                if (
-                  currentPing === null ||
-                  currentPing < 0 ||
-                  ping < currentPing
-                ) {
-                  return {
-                    ...prev,
-                    [location.codename]: ping,
-                  };
-                }
-                return prev;
-              });
-            }
+        // Any answer counts, not only "PONG": see lib/pingSocket
+        ws.onmessage = () => {
+          const sendTime = (ws as any)._lastPingTime;
+          if (sendTime) {
+            const receiveTime = Date.now();
+            const ping = receiveTime - sendTime;
+            setPings((prev) => {
+              const currentPing = prev[location.codename];
+              // Only update if no previous ping, previous was error, or new ping is lower
+              if (
+                currentPing === null ||
+                currentPing < 0 ||
+                ping < currentPing
+              ) {
+                return {
+                  ...prev,
+                  [location.codename]: ping,
+                };
+              }
+              return prev;
+            });
           }
         };
 

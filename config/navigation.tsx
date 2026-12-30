@@ -76,6 +76,7 @@ export const footerSections: FooterSection[] = [
     title: "Company",
     links: [
       { label: "Team", href: "/team" },
+      { label: "Timeline", href: "/timeline" },
       { label: "Blog", href: "/blog" },
       // { label: "Research", href: "/research" },
       { label: "Careers", href: "/careers" },

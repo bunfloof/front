@@ -126,7 +126,7 @@ export const locations: Location[] = [
     apiKey: "fin",
     name: "Helsinki, Finland",
     flagIcon: "/imgs/flags/fiflag.svg",
-    wsUrl: "wss://speedtest-hki.netplaza.fi:8080/ws?",
+    wsUrl: "wss://ee25-ed.metercdn.net/wsping",
     outOfStock: false,
     tier: "premium",
     cpu: "Intel Core i9-14900K",

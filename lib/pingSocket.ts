@@ -1,9 +1,15 @@
 // One location's ping measurement over a WebSocket: send "PING 0" every two
-// seconds, time the "PONG", and keep the connection alive by itself.
+// seconds, time the answer, and keep the connection alive by itself.
+//
+// Any answer counts, whatever it says: most servers reply "PONG" and the time,
+// Helsinki's sends "PING 0" back, and an error message has made the same round
+// trip. None of them says anything before it is asked, so the first message
+// after a ping is its answer. Try that out before adding another server.
 //
 // A dropped connection is reopened the way the Minecraft server status and IP
 // lookup pages do it: retry after 1s, 2s, 4s and so on up to 30s, and start
-// again from 1s once a connection opens. Phones are the reason it matters:
+// again from 1s once a connection opens. Helsinki's server needs it all the
+// time, as it hangs up after ten seconds. Phones are the other reason:
 // when the browser has been in the background for a while the system kills the
 // page's sockets, and without this every location read "ERR" until the visitor
 // pressed "Refresh ping times".
@@ -109,11 +115,8 @@ export function createPingSocket(
       // Back after a drop: measure at once instead of in two seconds.
       if (measured) ping();
     };
-    socket.onmessage = (event) => {
+    socket.onmessage = () => {
       if (sentAt === null) return;
-      if (typeof event.data !== "string" || !event.data.startsWith("PONG")) {
-        return;
-      }
       const trip = Date.now() - sentAt;
       sentAt = null;
       // Sent before the page was suspended, answered after: not a real time.

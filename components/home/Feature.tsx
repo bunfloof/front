@@ -6,6 +6,7 @@ import { FoldList } from "@/components/home/FoldList";
 import { cn } from "@/lib/utils";
 import {
   type Feature,
+  type ListFeature,
   type PictureFeature,
   insideOf,
   targetOf,
@@ -149,6 +150,19 @@ const columnClass = {
   4: "min-[860px]:grid-cols-3 min-[1100px]:grid-cols-4",
 };
 
+/** The icon in front of a feature in a list. The name says what it is. */
+function ListIcon({ icon }: { icon: string }) {
+  return (
+    <Image
+      src={`/icons/silk/${icon}.png`}
+      alt=""
+      width={16}
+      height={16}
+      className="absolute top-1 left-0 size-4"
+    />
+  );
+}
+
 /** Features without a picture, in columns. One column on phones. */
 export function FeatureList({
   features,
@@ -156,7 +170,7 @@ export function FeatureList({
   fold,
   className,
 }: {
-  features: Feature[];
+  features: ListFeature[];
   columns: keyof typeof columnClass;
   /** Start with four on phones, behind a "Show all" button. */
   fold?: boolean;
@@ -170,7 +184,7 @@ export function FeatureList({
   const items = features.map((feature) => {
     const to = targetOf(feature);
     return (
-      <li key={feature.name}>
+      <li key={feature.name} className="relative pl-[26px]">
         <h4 className="font-display text-[16px]/[1.55] font-semibold">
           {to ? (
             <DemoLink
@@ -178,10 +192,14 @@ export function FeatureList({
               name={feature.name}
               className="text-home-link underline hover:text-home-ink"
             >
+              <ListIcon icon={feature.icon} />
               <NameWithIcon name={feature.name} className="align-[-0.05em]" />
             </DemoLink>
           ) : (
-            feature.name
+            <>
+              <ListIcon icon={feature.icon} />
+              {feature.name}
+            </>
           )}
         </h4>
         {feature.text && <p>{feature.text}</p>}

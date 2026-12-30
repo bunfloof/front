@@ -62,17 +62,7 @@ export function HomeFooter() {
         </div>
       </div>
       <p className="home-container relative mt-[34px] leading-[1.6] text-[#A3A9B1]">
-        © {new Date().getFullYear()} Foxomy. All rights reserved. Panel icons:{" "}
-        <a
-          href="https://github.com/markjames/famfamfam-silk-icons"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hover:text-white hover:underline"
-        >
-          Silk, by Mark James
-        </a>
-        . Not an official Minecraft product. Not approved by or associated with
-        Mojang or Microsoft. Other names belong to their owners.
+        © {new Date().getFullYear()} Foxomy
       </p>
     </footer>
   );

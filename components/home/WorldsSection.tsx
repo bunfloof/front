@@ -76,7 +76,7 @@ export function WorldsSection() {
           ))}
         </div>
 
-        <div className="mt-14 grid items-center gap-x-12 gap-y-[30px] min-[860px]:grid-cols-[minmax(0,700px)_minmax(0,1fr)]">
+        <div className="mt-14 grid items-center gap-x-12 gap-y-[30px] min-[860px]:grid-cols-2 min-[1100px]:grid-cols-[minmax(0,700px)_minmax(0,1fr)]">
           <DemoLink
             to={{ path: playerInventory.path }}
             name="player inventories"
@@ -107,7 +107,7 @@ export function WorldsSection() {
         <h3 className="mt-14 mb-5 border-t border-home-line pt-7 font-display text-[21px]/[1.3] font-semibold text-home-ink">
           Also in Worlds
         </h3>
-        <div className="grid items-start gap-x-14 gap-y-10 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(0,500px)]">
+        <div className="grid items-start gap-x-14 gap-y-10 min-[860px]:grid-cols-2 min-[1100px]:grid-cols-[minmax(0,1fr)_minmax(0,500px)]">
           <div>
             <FeatureList features={worldFeatures} columns={2} fold />
           </div>

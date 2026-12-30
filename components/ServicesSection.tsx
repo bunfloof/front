@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { LoopingClip } from "@/components/home/LoopingClip";
 import { StatsSection } from "@/components/StatsSection";
 import { SectionEdge } from "@/components/ui/section-edge";
 import { SectionTitle } from "@/components/ui/section-title";
@@ -10,6 +11,8 @@ interface Service {
   /** Text on the teal tag over the picture. */
   price: string;
   picture: { src: string; alt: string; width: number; height: number };
+  /** A short MP4 that plays over the picture, which is its first frame. */
+  clip?: string;
   linkText: string;
   href: string;
   /** Seven of the twelve columns instead of five. */
@@ -36,7 +39,7 @@ const services: Service[] = [
     text: "Palworld, Hytale, Discord bots and more.",
     price: "from $1 / month",
     picture: {
-      src: "/imgs/home/service-game.webp",
+      src: "/imgs/blogs/new-tutorial-videos/20251104_225601.jpg",
       alt: "Someone playing on a PC with a lit keyboard",
       width: 1000,
       height: 620,
@@ -58,15 +61,16 @@ const services: Service[] = [
     href: "/web",
   },
   {
-    title: "Private cloud",
+    title: "Other services",
     text: "Tell us what you need.",
     price: "custom pricing",
     picture: {
       src: "/imgs/home/service-cloud.webp",
-      alt: "An aisle between two rows of server cabinets",
-      width: 1400,
-      height: 620,
+      alt: "Rows of server cabinets in a data center",
+      width: 1280,
+      height: 720,
     },
+    clip: "/imgs/home/service-cloud.mp4",
     linkText: "Contact us",
     href: "https://foxomy.com/billing/submitticket.php?step=2&deptid=2",
     wide: true,
@@ -82,13 +86,18 @@ function ServiceTile({ service }: { service: Service }) {
   const tile = (
     <>
       <div className="relative overflow-hidden">
-        <Image
-          src={service.picture.src}
-          alt={service.picture.alt}
-          width={service.picture.width}
-          height={service.picture.height}
-          className="block h-[190px] w-full object-cover transition-transform duration-300 group-hover:scale-[1.025] motion-reduce:transition-none min-[860px]:h-[292px]"
-        />
+        <div className="relative h-[190px] transition-transform duration-300 group-hover:scale-[1.025] motion-reduce:transition-none min-[860px]:h-[292px]">
+          <Image
+            src={service.picture.src}
+            alt={service.picture.alt}
+            width={service.picture.width}
+            height={service.picture.height}
+            className="block h-full w-full object-cover"
+          />
+          {service.clip && (
+            <LoopingClip src={service.clip} className="object-cover" />
+          )}
+        </div>
         <span className="home-cut-tag absolute bottom-0 left-0 bg-home-teal pr-4 pl-5 font-display text-[15px]/[32px] font-semibold text-home-on-teal">
           {service.price}
         </span>

@@ -23,9 +23,9 @@ export function ProgramsSection() {
         Your favorite programs already in the panel
       </SectionTitle>
       <p className="mb-[30px] max-w-[760px]">
-        They open as windows and work on your server&rsquo;s own files, so
-        there&rsquo;s nothing to install or upload. Keep several open and they
-        stay there while you go from page to page.
+        These are real screenshots from the panel. They open as windows and work on your server&rsquo;s own files, so you
+        don&rsquo;t need to download or install anything. Keep several open and
+        they stay there while you go from page to page.
       </p>
       <div className="grid items-start gap-10 min-[860px]:grid-cols-[minmax(0,1.72fr)_minmax(0,1fr)]">
         <div>

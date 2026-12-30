@@ -78,6 +78,18 @@ export function EverythingElseSection() {
         Everything else in the panel
       </SectionTitle>
       <FeatureList features={otherFeatures} columns={4} fold />
+      {/* The license of the icons in these lists asks for this link */}
+      <p className="mt-9 text-[13px] text-home-muted">
+        Icons:{" "}
+        <a
+          href="https://github.com/markjames/famfamfam-silk-icons"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-[3px] hover:text-home-ink"
+        >
+          Silk by Mark James
+        </a>
+      </p>
     </section>
   );
 }

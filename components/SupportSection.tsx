@@ -6,7 +6,7 @@ import { SectionTitle } from "@/components/ui/section-title";
 const freeWithServer = [
   {
     title: "Moving in",
-    text: "We transfer your server from your old host.",
+    text: "We transfer your server from your old host for free.",
   },
   {
     title: "Setup",
@@ -14,11 +14,7 @@ const freeWithServer = [
   },
   {
     title: "Website hosting",
-    text: "Yours for as long as you keep the game server.",
-  },
-  {
-    title: "Plugin development",
-    text: "Best effort. Tell us what you want to build.",
+    text: "Free cPanel website hosting as long as you keep the game server.",
   },
 ];
 
@@ -33,7 +29,7 @@ export function SupportSection() {
           scribble="support"
           className="text-[clamp(28px,2.6vw,36px)]/[1.2] font-extralight"
         >
-          We&rsquo;re here to help, not lecture.
+          We&rsquo;re here to help.
         </SectionTitle>
         <p className="mb-5 text-[15px]">
           Support is open 24/7 through tickets and an emergency contact. These

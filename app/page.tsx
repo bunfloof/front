@@ -54,7 +54,7 @@ export default function Home() {
                 <MinecraftSection />
                 <ServerToolsSection />
                 <EverythingElseSection />
-                <ReviewsSection />
+                {/* <ReviewsSection /> */}
                 <FAQSection />
                 <SupportSection />
               </div>

@@ -567,26 +567,17 @@ export default function FoxomyNoLongerHaveDiscordPost() {
               {/* Image gallery placeholder — swap in the verification denial screenshot */}
 
               <p>
-                The harassers from the verified hosting providers involves
+                The harassers from the verified hosting providers included
                 Brandon Doan from SpringRacks (2022-2026) and Dean Vo from STEL
                 Hosting (2023-2025). Their hosting companies were much younger
-                than us and also short lived. What they had all in common was
-                that they were also all owned by Vietnamese-Americans as opposed
-                to Foxomy being founded by a pure Vietnamese person not born in
-                America. Not trying to be racist, but knowing their background
-                is important to understand why they may have acted like this
-                towards Foxomy.
+                than ours, and both were short-lived.
               </p>
               <p>
-                Here's a small history lesson: After the United States lost the
-                Vietnam War in 1975, many Vietnamese refugees fled from their
-                homeland to avoid political persecution by the communist regime.
-                Those Vietnamese Americans were so anti-communist that they
-                became hardcore conservatives and Trump supporters. They saw the
-                United States as a fighting force against communism, and they
-                will always remain loyal to it. The children they raised in
-                their households have also inherited their beliefs and became
-                bigots themselves.
+                What they had in common was that they were already verified and
+                we weren't. They had the badge, the subreddit's approval, and a
+                place to advertise, and they still spent their time going after
+                us. We think they were jealous, and that they had something to
+                gain from making a competitor look bad.
               </p>
 
               <p>

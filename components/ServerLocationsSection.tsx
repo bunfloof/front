@@ -80,7 +80,7 @@ const locations: Location[] = [
     arrowCoordinates: [24.9384, 60.3699], // Arrow tip locked here
     tipEdge: "bottom", // Arrow on bottom edge of badge
     tipOffset: 0, // Centered on that edge
-    websocketUrl: "wss://speedtest-hki.netplaza.fi:8080/ws?",
+    websocketUrl: "wss://ee25-ed.metercdn.net/wsping",
   },
   {
     name: "Ho Chi Minh",
